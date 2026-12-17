@@ -99,6 +99,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .box.rw{--acc:var(--red)}
 .nl{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.nl input{flex:1 1 200px;min-width:0;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:14px var(--sans)}
 .nl input:focus{outline:2px solid var(--blue2);border-color:transparent}.nl button{all:unset;cursor:pointer;background:var(--blue2);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px}
+.nl-ch{flex:1 1 100%;display:grid;gap:6px;font-size:13px;color:var(--muted)}.nl-ch label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.nl-ch input{flex:none;margin-top:2px;accent-color:var(--blue2)}.nl-ok{font-size:13px;color:var(--green,#3fb950);margin-top:8px}
 .nl-note{font-size:12px;color:var(--faint);margin-top:8px}
 @media (max-width:860px){.rwg{grid-template-columns:1fr}}
 .mapc{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:center}
@@ -198,14 +199,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="links"><a href="https://exploitwatch.net/brief.html">ExploitWatch brief</a><a href="https://aithreatwatch.net/brief.html">AI brief</a></div></div>
     <div class="tile"><h4>🗂 Archive since 2023</h4><p>Every weekly brief kept, plus monthly retrospectives back to January 2023.</p>
       <div class="links"><a href="https://exploitwatch.net/retro/">Cyber retrospectives</a><a href="https://aithreatwatch.net/retro/">AI retrospectives</a></div></div>
-    <div class="tile" id="subscribe"><h4>✉️ Get the weekly brief by e-mail</h4><p>Every Monday: what was exploited, who was hit, what to patch. Free, unsubscribe in one click.</p>
-      <form class="nl" action="https://buttondown.com/api/emails/embed-subscribe/exploitwatch" method="post" target="_blank"><input type="email" name="email" placeholder="you@company.ch" required aria-label="E-mail address"><input type="hidden" name="tag" value="thethreatwatch"><button type="submit">Subscribe</button></form>
+    <div class="tile" id="subscribe"><h4>✉️ Get the weekly brief by e-mail</h4><p>Choose one or both. Free, unsubscribe in one click.</p>
+      <form class="nl" id="nlf" action="https://buttondown.com/api/emails/embed-subscribe/exploitwatch" method="post" target="_blank"><div class="nl-ch"><label><input type="checkbox" name="w" value="exploitwatch" checked><span><b>ExploitWatch</b> · Monday · exploited flaws, attacks, ransomware</span></label><label><input type="checkbox" name="w" value="aithreatwatch" checked><span><b>AI Threat Watch</b> · Thursday · AI attacks and AI tool flaws</span></label></div><input type="email" name="email" placeholder="you@company.com" required aria-label="E-mail address"><input type="hidden" name="tag" value="thethreatwatch"><button type="submit">Subscribe</button></form><div class="nl-ok" id="nlok" hidden>Almost done: check your inbox and confirm each subscription.</div>
       <div class="nl-note">Sent with Buttondown · see our <a href="privacy.html" style="color:var(--muted)">privacy notice</a></div></div>
   </section>
 
   <section class="why">
     <div><b>Every hour</b><span>Collected automatically from official and press sources, rebuilt hourly.</span></div>
-    <div><b>Switzerland first</b><span>Swiss incidents, cantons and brands, with Europe and the world one click away.</span></div>
+    <div><b>Switzerland, Europe, world</b><span>One click switches every view: Swiss cantons and brands, European countries, or the whole world.</span></div>
     <div><b>Exploited, not just published</b><span>CISA KEV, EPSS and public exploits to show what is really used by attackers.</span></div>
     <div><b>Free &amp; independent</b><span>No account, no ads, no tracking. Every item links to its original source.</span></div>
   </section>
@@ -321,6 +322,14 @@ function setScope(v) {
 }
 document.querySelectorAll('#gscope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
 Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); tmap(); });
+</script>
+<script>
+(function(){var f=document.getElementById('nlf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+var em=f.email.value.trim(),ws=[].slice.call(f.querySelectorAll('input[name=w]:checked')).map(function(x){return x.value});
+if(!em||!ws.length){alert('Choose at least one newsletter.');return;}
+ws.forEach(function(u){var d=new FormData();d.append('email',em);d.append('tag','thethreatwatch');d.append('embed','1');
+fetch('https://buttondown.com/api/emails/embed-subscribe/'+u,{method:'POST',body:d,mode:'no-cors'}).catch(function(){});});
+f.hidden=true;document.getElementById('nlok').hidden=false;});})();
 </script>
 </body>
 </html>
