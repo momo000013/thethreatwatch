@@ -135,7 +135,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1>Know what is attacked.<br><span class="b">Before it hits you.</span></h1>
     <p class="lead">Two free, independent threat-intelligence dashboards. <b>ExploitWatch</b> tracks exploited flaws, ransomware and cyber incidents in Switzerland, Europe and the world. <b>AI Threat Watch</b> tracks how AI is attacked and how attackers use AI.</p>
     <div class="cta"><a class="btn bl" href="https://exploitwatch.net/">Open ExploitWatch →</a><a class="btn vi" href="https://aithreatwatch.net/">Open AI Threat Watch →</a></div>
-    <div class="lvlw"><div class="seg" id="gscope"><button data-v="ch" class="on">Switzerland</button><button data-v="eu">Europe</button><button data-v="world">World</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a></div>
+    <div class="lvlw"><div class="seg" id="gscope"><button data-v="ch">Switzerland</button><button data-v="eu">Europe</button><button data-v="world" class="on">World</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a></div>
   </section>
 
 
@@ -151,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section class="sec" id="attacks">
     <div class="sec-h"><div><h2>Attacks right now</h2><p>Confirmed cyberattacks and AI-driven attacks reported in the last 14 days.</p></div>
-      <div class="seg" id="scope"><button data-v="ch" class="on">Switzerland</button><button data-v="eu">Europe</button><button data-v="world">World</button></div></div>
+      <div class="seg" id="scope"><button data-v="ch">Switzerland</button><button data-v="eu">Europe</button><button data-v="world" class="on">World</button></div></div>
     <div class="att">
       <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a></div>
       <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/">All AI attacks →</a></div>
@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <section class="sec" id="ransomware">
-    <div class="sec-h"><div><h2>Ransomware</h2><p>Victims claimed on ransomware leak sites (claims, not verified breaches).</p></div><span class="live" id="rw-scope-l">Switzerland</span></div>
+    <div class="sec-h"><div><h2>Ransomware</h2><p>Victims claimed on ransomware leak sites (claims, not verified breaches).</p></div><span class="live" id="rw-scope-l">World</span></div>
     <div class="rwg">
       <div class="box rw"><h3 id="rw-h1">Victims</h3><div id="rw-ch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#ransomware">Ransomware details →</a></div>
       <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#ransomware">Group profiles →</a></div>
@@ -224,7 +224,7 @@ const sev = v => v == null ? '' : `<span class="sev ${v >= 9 ? 'c' : v >= 7 ? 'h
 const SRC = {ew: 'https://exploitwatch.net/summary.json', ai: 'https://aithreatwatch.net/summary.json'};
 const URL_ = {ew: 'https://exploitwatch.net/', ai: 'https://aithreatwatch.net/'};
 const D = {};
-let scope = 'ch';
+let scope = 'world';
 const load = k => fetch(SRC[k] + '?t=' + Math.floor(Date.now() / 3e5), {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null);
 function attacks() {
   for (const k of ['ew', 'ai']) {
