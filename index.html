@@ -24,6 +24,7 @@ header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .brand{display:flex;align-items:center;gap:10px}.brand svg{width:30px;height:30px}
 .brand strong{display:block;font-size:16px;line-height:1.1}.brand span{font:11px var(--mono);color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.srcs{display:grid;gap:2px;font:11px/1.35 var(--mono);color:var(--muted);flex:none}.srcs a{display:flex;align-items:center;gap:6px;white-space:nowrap}.srcs a:hover b{color:var(--text)}.srcs b{font-weight:500;color:var(--muted)}.srcs span{color:var(--faint)}.srcs i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}.srcs .ok i{background:var(--green)}.srcs .late i{background:var(--amber)}.srcs .ko i{background:var(--red)}
 nav a{color:var(--muted);padding:7px 10px;border-radius:8px;font-size:13.5px}nav a:hover{color:var(--text);background:var(--panel2)}
 .hero{position:relative;padding:72px 0 40px;text-align:center;isolation:isolate}
 .hero:before{content:"";position:absolute;top:-120px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:
@@ -120,6 +121,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 
 @media (max-width:860px){.sites,.band{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}nav{display:none}.hero{padding-top:48px}}
+@media (max-width:520px){header .wrap{padding:0 16px;gap:10px}.brand span{display:none}.brand strong{white-space:nowrap;font-size:15px}.srcs{font-size:10px}.srcs span{display:none}.srcs a:after{content:attr(data-t);color:var(--faint)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -127,7 +129,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg>
     <div><strong>The Threat Watch</strong><span>Cyber &amp; AI threat intelligence</span></div></a>
-  <nav><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a><a href="https://exploitwatch.net/">ExploitWatch</a><a href="https://aithreatwatch.net/">AI Threat Watch</a></nav>
+  <nav><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
+  <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>exploitwatch.net</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>aithreatwatch.net</b><span>…</span></a></div>
 </div></header>
 
 <main class="wrap">
@@ -253,6 +256,19 @@ function cards() {
     u.textContent = 'Updated ' + ago(d.generated);
   });
 }
+function srcs() {
+  for (const k of ['ew', 'ai']) {
+    const a = document.getElementById('src-' + k), d = D[k], sp = a.querySelector('span');
+    if (!d || !d.generated) { a.className = 'ko'; sp.textContent = '· unavailable'; a.dataset.t = ' n/a'; a.title = 'Data could not be loaded'; continue; }
+    const t = new Date(d.generated), late = Date.now() - t > 2 * 36e5;
+    const today = t.toDateString() === new Date().toDateString();
+    const hm = t.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', hour12: false});
+    a.className = late ? 'late' : 'ok';
+    a.dataset.t = ' ' + (today ? hm : t.toLocaleDateString([], {day: 'numeric', month: 'short'}));
+    sp.textContent = '· ' + (today ? hm : t.toLocaleDateString([], {day: 'numeric', month: 'short'}) + ' ' + hm);
+    a.title = 'Source: ' + SRC[k] + ' · updated ' + t.toLocaleString() + ' (' + ago(d.generated) + ')';
+  }
+}
 document.querySelectorAll('#scope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
 const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World'};
 function level() {
@@ -321,7 +337,7 @@ function setScope(v) {
   level(); attacks(); ransom(); tmap();
 }
 document.querySelectorAll('#gscope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
-Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); tmap(); });
+Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); srcs(); tmap(); });
 </script>
 <script>
 (function(){var f=document.getElementById('nlf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
