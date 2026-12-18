@@ -155,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="seg" id="scope"><button data-v="ch">Switzerland</button><button data-v="eu">Europe</button><button data-v="world" class="on">World</button></div></div>
     <div class="att">
       <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a></div>
-      <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/">All AI attacks →</a></div>
+      <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/#news">All AI attacks →</a></div>
     </div>
   </section>
 
@@ -164,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="cvg">
       <div class="box ew"><h3>Newly exploited in the wild</h3><div id="cv-kev"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#vulnerabilities">All exploited CVEs →</a></div>
       <div class="box ew"><h3>Most likely to be exploited</h3><div id="cv-epss"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#vulnerabilities">Prioritise patching →</a></div>
-      <div class="box ai"><h3>Flaws in AI tools</h3><div id="cv-ai"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/">All AI CVEs →</a></div>
+      <div class="box ai"><h3>Flaws in AI tools</h3><div id="cv-ai"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/#cves">All AI CVEs →</a></div>
     </div>
   </section>
 
@@ -172,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sec-h"><div><h2>Ransomware</h2><p>Victims claimed on ransomware leak sites (claims, not verified breaches).</p></div><span class="live" id="rw-scope-l">World</span></div>
     <div class="rwg">
       <div class="box rw"><h3 id="rw-h1">Victims</h3><div id="rw-ch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#ransomware">Ransomware details →</a></div>
-      <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#ransomware">Group profiles →</a></div>
+      <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#groups">Group profiles →</a></div>
       <div class="box rw"><h3 id="rw-h3">Most targeted countries</h3><div id="rw-gw"><div class="skel"></div></div></div>
     </div>
   </section>
@@ -232,16 +232,16 @@ function attacks() {
     const el = document.getElementById('att-' + k), d = D[k];
     if (!d || !d.attacks) { el.innerHTML = '<div class="empty">Live list on the dashboard.</div>'; continue; }
     const list = d.attacks[scope] || [];
-    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${URL_[k]}${k === 'ew' ? '#incidents' : ''}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date.slice(5))}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
+    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${k === 'ew' ? (x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents') : 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date.slice(5))}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
       : `<div class="empty">No ${scope === 'ch' ? 'Swiss' : scope === 'eu' ? 'European' : ''} case reported in 14 days.</div>`;
   }
 }
 function cves() {
-  const row = (x, href) => `<a class="cv" href="${href}"><span class="id">${esc(x.cve)}</span><span class="sc">${sev(x.cvss)}${x.epss != null ? `<span class="ep">EPSS ${x.epss}%</span>` : ''}</span><span class="w">${esc(x.what)}${x.ransomware ? ' · <span class="rw">ransomware</span>' : ''}${x.exploited ? ' · <span class="rw">exploited</span>' : ''}</span></a>`;
+  const row = (x, href) => `<a class="cv" href="${href}?cve=${encodeURIComponent(x.cve)}"><span class="id">${esc(x.cve)}</span><span class="sc">${sev(x.cvss)}${x.epss != null ? `<span class="ep">EPSS ${x.epss}%</span>` : ''}</span><span class="w">${esc(x.what)}${x.ransomware ? ' · <span class="rw">ransomware</span>' : ''}${x.exploited ? ' · <span class="rw">exploited</span>' : ''}</span></a>`;
   const put = (id, list, href) => { document.getElementById(id).innerHTML = list && list.length ? list.slice(0, 5).map(x => row(x, href)).join('') : '<div class="empty">Live list on the dashboard.</div>'; };
   const e = D.ew && D.ew.cves, a = D.ai && D.ai.cves;
-  put('cv-kev', e && e.exploited, 'https://exploitwatch.net/#vulnerabilities');
-  put('cv-epss', e && e.dangerous, 'https://exploitwatch.net/#vulnerabilities');
+  put('cv-kev', e && e.exploited, 'https://exploitwatch.net/');
+  put('cv-epss', e && e.dangerous, 'https://exploitwatch.net/');
   put('cv-ai', a && (a.exploited && a.exploited.length >= 3 ? a.exploited : (a.exploited || []).concat(a.dangerous || []).filter((x, i, l) => l.findIndex(y => y.cve === x.cve) === i)), 'https://aithreatwatch.net/');
 }
 function cards() {
