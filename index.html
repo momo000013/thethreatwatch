@@ -98,6 +98,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .big{font-size:40px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
 .gl{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.gl:first-of-type{border-top:0}.gl span{font:12.5px var(--mono);color:var(--muted)}
 .box.rw{--acc:var(--red)}
+.ticker{position:sticky;top:57px;z-index:999;display:flex;align-items:center;height:36px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:13px;overflow:hidden}
+.tk-label{flex:none;display:flex;align-items:center;gap:7px;height:100%;padding:0 14px 0 28px;background:linear-gradient(90deg,var(--panel2) 80%,transparent);font:600 11px var(--mono);letter-spacing:.12em;color:var(--red);z-index:1}
+.tk-label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse-r 1.6s infinite}
+.tk-track{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-move{display:inline-flex;white-space:nowrap;animation:tk var(--tk-dur,90s) linear infinite}
+.ticker:hover .tk-move{animation-play-state:paused}
+.tk-move a{color:var(--text);padding:0 22px;border-right:1px solid var(--line)}
+.tk-move a:hover{color:var(--amber);text-decoration:none}
+.tk-move .k{font:600 10px var(--mono);letter-spacing:.06em;margin-right:8px;padding:2px 6px;border-radius:4px}
+.k.incident{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)} .k.kev{background:color-mix(in srgb,var(--violet2) 20%,transparent);color:var(--violet)}
+.k.advisory{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)} .k.law{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
+.k.threat{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)} .k.policy,.k.other{background:var(--panel2);color:var(--muted)} .k.rw{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-move{animation:none}.flow{animation:none}}
+@media (max-width:900px){.ticker{top:53px}.tk-label{padding-left:16px}}
+.tk-move .k.att{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}.tk-move .k.kev{background:var(--red);color:#fff}.tk-move .k.ai{background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet)}.tk-move .k.ch{background:color-mix(in srgb,#2dd4bf 18%,transparent);color:#2dd4bf}
+@keyframes pulse-r{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+:root{--bg2:#0d1117}
+#totop{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#58a6ff,#a78bfa 55%,#2dd4bf);color:#fff;font:600 20px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}#totop.show{opacity:1;pointer-events:auto;transform:none}
+.sites{grid-template-columns:repeat(3,1fr)!important}.site.ch{--acc:#2dd4bf}.site.ch .go .btn{background:#0d9488;border-color:#0d9488;color:#fff}
+
 .srcl{font-size:12px;color:var(--faint);margin:12px 0 0}.srcl a{color:var(--muted)}
 .swiss{--acc:#2dd4bf;position:relative;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;overflow:hidden;color:var(--text);text-decoration:none;transition:.2s}
 .swiss:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
@@ -135,12 +156,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<button id="totop" aria-label="Back to top" title="Back to top">↑</button>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg>
     <div><strong>The Threat Watch</strong><span>Cyber &amp; AI threat intelligence</span></div></a>
   <nav><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
   <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>ExploitWatch</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>AI</b><span>…</span></a><a id="src-ch" href="https://swissthreatwatch.ch/"><i></i><b>Swiss</b><span>…</span></a></div>
 </div></header>
+<div class="ticker" id="ticker" aria-label="Latest headlines"><span class="tk-label">LIVE</span><div class="tk-track"><div class="tk-move" id="tk-move"></div></div></div>
 
 <main class="wrap">
   <section class="hero">
@@ -209,13 +232,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       
       <div class="go"><span class="btn">Explore AI flaws, prompt injection, deepfakes →</span><div class="upd"></div></div>
     </a>
+    <a class="site ch" href="https://swissthreatwatch.ch/" data-src="https://exploitwatch.net/summary.json">
+      <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12.5 9l5 8.5 3-4.5L29 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5l2.5-4.5 2.6 4.4-1.6 1.1-1-1.4-1.3 1.2z" fill="currentColor"/></svg>
+        <div><h2>Swiss Threat Watch</h2><p>Switzerland only · down to canton level</p></div></div>
+      <div class="kpis"><div class="skel"></div><div class="skel"></div></div>
+      <div class="go"><span class="btn">Explore cantons, Swiss attacks, phishing →</span><div class="upd"></div></div>
+    </a>
   </section>
 
   <section class="band" id="briefs">
     <div class="tile"><h4>📰 Weekly threat briefs</h4><p>The week in five minutes: what was exploited, who was hit, what to patch.</p>
-      <div class="links"><a href="https://exploitwatch.net/brief.html">ExploitWatch brief</a><a href="https://aithreatwatch.net/brief.html">AI brief</a></div></div>
+      <div class="links"><a href="https://exploitwatch.net/brief.html">ExploitWatch brief</a><a href="https://aithreatwatch.net/brief.html">AI brief</a><a href="https://swissthreatwatch.ch/brief.html">Swiss brief</a></div></div>
     <div class="tile"><h4>🗂 Archive since 2023</h4><p>Every weekly brief kept, plus monthly retrospectives back to January 2023.</p>
-      <div class="links"><a href="https://exploitwatch.net/retro/">Cyber retrospectives</a><a href="https://aithreatwatch.net/retro/">AI retrospectives</a></div></div>
+      <div class="links"><a href="https://exploitwatch.net/retro/">Cyber retrospectives</a><a href="https://aithreatwatch.net/retro/">AI retrospectives</a><a href="https://swissthreatwatch.ch/retro/">Swiss retrospectives</a></div></div>
     <div class="tile" id="subscribe"><h4>✉️ Get the weekly brief by e-mail</h4><p>Choose one or more. Free, unsubscribe in one click.</p>
       <form class="nl" id="nlf" action="https://buttondown.com/api/emails/embed-subscribe/exploitwatch" method="post" target="_blank"><div class="nl-ch"><label><input type="checkbox" name="w" value="exploitwatch" checked><span><b>ExploitWatch</b> · Monday · exploited flaws, attacks, ransomware</span></label><label><input type="checkbox" name="w" value="aithreatwatch" checked><span><b>AI Threat Watch</b> · Thursday · AI attacks and AI tool flaws</span></label><label><input type="checkbox" name="w" value="swiss"><span><b>Swiss Threat Watch</b> · weekly · attacks, ransomware and phishing in Switzerland</span></label></div><input type="email" name="email" placeholder="you@company.com" required aria-label="E-mail address"><input type="hidden" name="tag" value="thethreatwatch"><button type="submit">Subscribe</button></form><div class="nl-ok" id="nlok" hidden>Almost done: check your inbox and confirm each subscription.</div>
       <div class="nl-note">Sent with Buttondown · see our <a href="privacy.html" style="color:var(--muted)">privacy notice</a></div></div>
@@ -258,6 +287,18 @@ function swiss() {
   const l = [...(((D.ew || {}).attacks || {}).ch || []), ...(((D.ai || {}).attacks || {}).ch || [])].slice(0, 3);
   el.innerHTML = l.map(x => `<li>${esc(x.title)}</li>`).join('');
 }
+function ticker() {
+  const it = [], e = D.ew || {}, a = D.ai || {};
+  (((e.cves || {}).exploited) || []).slice(0, 5).forEach(x => it.push({k: 'kev', l: 'EXPLOITED', t: `${x.cve} · ${x.what || ''}`, u: 'https://exploitwatch.net/?cve=' + encodeURIComponent(x.cve)}));
+  [['world', 'ATTACK'], ['eu', 'EUROPE'], ['ch', 'SWITZERLAND']].forEach(([sc, l]) => (((e.attacks || {})[sc]) || []).slice(0, sc === 'world' ? 5 : 3)
+    .forEach(x => it.push({k: sc === 'ch' ? 'ch' : 'att', l, t: x.title, u: x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents'})));
+  (((a.attacks || {}).world) || []).slice(0, 4).forEach(x => it.push({k: 'ai', l: 'AI ATTACK', t: x.title, u: 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}));
+  (((a.cves || {}).dangerous) || []).slice(0, 3).forEach(x => it.push({k: 'ai', l: 'AI CVE', t: `${x.cve} · ${x.what || ''}`, u: 'https://aithreatwatch.net/?cve=' + encodeURIComponent(x.cve)}));
+  const el = document.getElementById('tk-move'); if (!it.length) { document.getElementById('ticker').hidden = true; return; }
+  const h = it.map(i => `<a href="${esc(i.u)}"><span class="k ${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
+  el.innerHTML = h + h; el.style.setProperty('--tk-dur', `${Math.max(40, it.length * 7)}s`);
+}
+(() => { const b = document.getElementById('totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
 function cves() {
   const row = (x, href) => `<a class="cv" href="${href}?cve=${encodeURIComponent(x.cve)}"><span class="id">${esc(x.cve)}</span><span class="sc">${sev(x.cvss)}${x.epss != null ? `<span class="ep">EPSS ${x.epss}%</span>` : ''}</span><span class="w">${esc(x.what)}${x.ransomware ? ' · <span class="rw">ransomware</span>' : ''}${x.exploited ? ' · <span class="rw">exploited</span>' : ''}</span></a>`;
   const put = (id, list, href) => { document.getElementById(id).innerHTML = list && list.length ? list.slice(0, 5).map(x => row(x, href)).join('') : '<div class="empty">Live list on the dashboard.</div>'; };
@@ -268,9 +309,13 @@ function cves() {
 }
 function cards() {
   document.querySelectorAll('.site').forEach(card => {
-    const k = card.classList.contains('ew') ? 'ew' : 'ai', d = D[k];
+    const k = card.classList.contains('ew') ? 'ew' : card.classList.contains('ch') ? 'ch' : 'ai', d = k === 'ch' ? D.ew : D[k];
     const kp = card.querySelector('.kpis'), u = card.querySelector('.upd');
     if (!d) { kp.innerHTML = ''; u.textContent = ''; return; }
+    if (k === 'ch') { const t = (d.threat || {}).ch || {}, g = l => (d.kpis.find(x => x.label.includes(l)) || {}).value;
+      kp.innerHTML = [[t.incidents_7d, 'Swiss incident reports · 7 d'], [t.ransomware, 'Ransomware claims · this week'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
+        .filter(x => x[0] != null).map(x => `<div class="k"><b>${fmt(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+      u.textContent = 'Updated ' + ago(d.generated); return; }
     kp.innerHTML = d.kpis.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
     u.textContent = 'Updated ' + ago(d.generated);
   });
@@ -356,7 +401,7 @@ function setScope(v) {
   level(); attacks(); ransom(); tmap();
 }
 document.querySelectorAll('#gscope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
-Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); srcs(); tmap(); swiss(); });
+Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); srcs(); tmap(); swiss(); ticker(); });
 </script>
 <script>
 (function(){var f=document.getElementById('nlf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
