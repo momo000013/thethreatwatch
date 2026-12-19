@@ -98,6 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .big{font-size:40px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
 .gl{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.gl:first-of-type{border-top:0}.gl span{font:12.5px var(--mono);color:var(--muted)}
 .box.rw{--acc:var(--red)}
+.srcl{font-size:12px;color:var(--faint);margin:12px 0 0}.srcl a{color:var(--muted)}
 .swiss{--acc:#2dd4bf;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;overflow:hidden;color:var(--text);text-decoration:none;transition:.2s}
 .swiss:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
 .swiss:hover{border-color:var(--acc);box-shadow:0 10px 40px -18px var(--acc);text-decoration:none}
@@ -157,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="sec" id="map">
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><span class="live" id="map-l">Switzerland</span></div>
     <div class="box rw mapc"><div><div id="tmap"><div class="skel" style="height:220px"></div></div>
-      <div class="mleg"><span><i></i>fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</span><span><span class="chl"></span>Switzerland</span></div></div>
+      <div class="mleg"><span><i></i>fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</span><span><span class="chl"></span>Switzerland</span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><a class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
   </section>
 
@@ -191,6 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#groups">Group profiles →</a></div>
       <div class="box rw"><h3 id="rw-h3">Most targeted countries</h3><div id="rw-gw"><div class="skel"></div></div></div>
     </div>
+    <p class="srcl">Source: <a href="https://www.ransomware.live/">Ransomware.live</a> · claims posted by the groups themselves, organisations are never named here.</p>
   </section>
 
   <section class="sites" id="watches">
