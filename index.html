@@ -106,14 +106,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ticker:hover .tk-move{animation-play-state:paused}
 .tk-move a{color:var(--text);padding:0 22px;border-right:1px solid var(--line)}
 .tk-move a:hover{color:var(--amber);text-decoration:none}
-.tk-move .k{font:600 10px var(--mono);letter-spacing:.06em;margin-right:8px;padding:2px 6px;border-radius:4px}
-.k.incident{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)} .k.kev{background:color-mix(in srgb,var(--violet2) 20%,transparent);color:var(--violet)}
-.k.advisory{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)} .k.law{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
-.k.threat{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)} .k.policy,.k.other{background:var(--panel2);color:var(--muted)} .k.rw{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.tk-move .tb{display:inline-block;font:600 10px var(--mono);letter-spacing:.06em;margin-right:8px;padding:2px 6px;border-radius:4px;vertical-align:1px}
+.tk-move .t-kev{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.tk-move .t-att{background:color-mix(in srgb,var(--amber) 15%,transparent);color:var(--amber)}
+.tk-move .t-ai{background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet)}
+.tk-move .t-ch{background:color-mix(in srgb,#2dd4bf 18%,transparent);color:#2dd4bf}
 @keyframes tk{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tk-move{animation:none}.flow{animation:none}}
 @media (max-width:900px){.ticker{top:53px}.tk-label{padding-left:16px}}
-.tk-move .k.att{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}.tk-move .k.kev{background:var(--red);color:#fff}.tk-move .k.ai{background:color-mix(in srgb,var(--violet) 20%,transparent);color:var(--violet)}.tk-move .k.ch{background:color-mix(in srgb,#2dd4bf 18%,transparent);color:#2dd4bf}
 @keyframes pulse-r{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 :root{--bg2:#0d1117}
 #totop{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#58a6ff,#a78bfa 55%,#2dd4bf);color:#fff;font:600 20px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}#totop.show{opacity:1;pointer-events:auto;transform:none}
@@ -261,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><span style="display:none" data-ref="ttw-hub">ttw-hub-thethreatwatch</span><div class="wrap">
   <span>The Threat Watch · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a></span>
   <span>Content collected automatically from public sources; always check the original source. <a href="privacy.html">Privacy</a> · <a href="privacy.html#terms">Terms of use</a> · <a href="mailto:contact@thethreatwatch.com">Contact</a></span>
-  <span><a class="bmc" href="https://buymeacoffee.com/thethreatwatch" target="_blank" rel="noopener" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">☕ Support us · helps cover hosting costs</a></span>
+  <span><a class="bmc" href="https://buymeacoffee.com/thethreatwatch" target="_blank" rel="noopener" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">🍕 Support us · helps cover hosting costs</a></span>
 </div></footer>
 
 <script>
@@ -296,7 +296,7 @@ function ticker() {
   (((a.attacks || {}).world) || []).slice(0, 4).forEach(x => it.push({k: 'ai', l: 'AI ATTACK', t: x.title, u: 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}));
   (((a.cves || {}).dangerous) || []).slice(0, 3).forEach(x => it.push({k: 'ai', l: 'AI CVE', t: `${x.cve} · ${x.what || ''}`, u: 'https://aithreatwatch.net/?cve=' + encodeURIComponent(x.cve)}));
   const el = document.getElementById('tk-move'); if (!it.length) { document.getElementById('ticker').hidden = true; return; }
-  const h = it.map(i => `<a href="${esc(i.u)}"><span class="k ${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
+  const h = it.map(i => `<a href="${esc(i.u)}"><span class="tb t-${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
   el.innerHTML = h + h; el.style.setProperty('--tk-dur', `${Math.max(40, it.length * 7)}s`);
 }
 (() => { const b = document.getElementById('totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
