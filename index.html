@@ -139,7 +139,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg>
     <div><strong>The Threat Watch</strong><span>Cyber &amp; AI threat intelligence</span></div></a>
   <nav><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
-  <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>exploitwatch.net</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>aithreatwatch.net</b><span>…</span></a></div>
+  <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>exploitwatch.net</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>aithreatwatch.net</b><span>…</span></a><a id="src-ch" href="https://swissthreatwatch.ch/"><i></i><b>swissthreatwatch.ch</b><span>…</span></a></div>
 </div></header>
 
 <main class="wrap">
@@ -276,8 +276,8 @@ function cards() {
   });
 }
 function srcs() {
-  for (const k of ['ew', 'ai']) {
-    const a = document.getElementById('src-' + k), d = D[k], sp = a.querySelector('span');
+  for (const k of ['ew', 'ai', 'ch']) {
+    const a = document.getElementById('src-' + k), d = k === 'ch' ? D.ew : D[k], sp = a.querySelector('span');
     if (!d || !d.generated) { a.className = 'ko'; sp.textContent = '· unavailable'; a.dataset.t = ' n/a'; a.title = 'Data could not be loaded'; continue; }
     const t = new Date(d.generated), late = Date.now() - t > 2 * 36e5;
     const today = t.toDateString() === new Date().toDateString();
@@ -285,7 +285,7 @@ function srcs() {
     a.className = late ? 'late' : 'ok';
     a.dataset.t = ' ' + (today ? hm : t.toLocaleDateString([], {day: 'numeric', month: 'short'}));
     sp.textContent = '· ' + (today ? hm : t.toLocaleDateString([], {day: 'numeric', month: 'short'}) + ' ' + hm);
-    a.title = 'Source: ' + SRC[k] + ' · updated ' + t.toLocaleString() + ' (' + ago(d.generated) + ')';
+    a.title = 'Source: ' + (k === 'ch' ? 'https://exploitwatch.net/swiss.json' : SRC[k]) + ' · updated ' + t.toLocaleString() + ' (' + ago(d.generated) + ')';
   }
 }
 document.querySelectorAll('#scope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
