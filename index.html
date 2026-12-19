@@ -216,8 +216,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="links"><a href="https://exploitwatch.net/brief.html">ExploitWatch brief</a><a href="https://aithreatwatch.net/brief.html">AI brief</a></div></div>
     <div class="tile"><h4>🗂 Archive since 2023</h4><p>Every weekly brief kept, plus monthly retrospectives back to January 2023.</p>
       <div class="links"><a href="https://exploitwatch.net/retro/">Cyber retrospectives</a><a href="https://aithreatwatch.net/retro/">AI retrospectives</a></div></div>
-    <div class="tile" id="subscribe"><h4>✉️ Get the weekly brief by e-mail</h4><p>Choose one or both. Free, unsubscribe in one click.</p>
-      <form class="nl" id="nlf" action="https://buttondown.com/api/emails/embed-subscribe/exploitwatch" method="post" target="_blank"><div class="nl-ch"><label><input type="checkbox" name="w" value="exploitwatch" checked><span><b>ExploitWatch</b> · Monday · exploited flaws, attacks, ransomware</span></label><label><input type="checkbox" name="w" value="aithreatwatch" checked><span><b>AI Threat Watch</b> · Thursday · AI attacks and AI tool flaws</span></label><label style="opacity:.55;cursor:default"><input type="checkbox" disabled><span><b>Swiss Threat Watch</b> · Switzerland only · coming soon</span></label></div><input type="email" name="email" placeholder="you@company.com" required aria-label="E-mail address"><input type="hidden" name="tag" value="thethreatwatch"><button type="submit">Subscribe</button></form><div class="nl-ok" id="nlok" hidden>Almost done: check your inbox and confirm each subscription.</div>
+    <div class="tile" id="subscribe"><h4>✉️ Get the weekly brief by e-mail</h4><p>Choose one or more. Free, unsubscribe in one click.</p>
+      <form class="nl" id="nlf" action="https://buttondown.com/api/emails/embed-subscribe/exploitwatch" method="post" target="_blank"><div class="nl-ch"><label><input type="checkbox" name="w" value="exploitwatch" checked><span><b>ExploitWatch</b> · Monday · exploited flaws, attacks, ransomware</span></label><label><input type="checkbox" name="w" value="aithreatwatch" checked><span><b>AI Threat Watch</b> · Thursday · AI attacks and AI tool flaws</span></label><label><input type="checkbox" name="w" value="swiss"><span><b>Swiss Threat Watch</b> · weekly · Switzerland only (first issue soon)</span></label></div><input type="email" name="email" placeholder="you@company.com" required aria-label="E-mail address"><input type="hidden" name="tag" value="thethreatwatch"><button type="submit">Subscribe</button></form><div class="nl-ok" id="nlok" hidden>Almost done: check your inbox and confirm each subscription.</div>
       <div class="nl-note">Sent with Buttondown · see our <a href="privacy.html" style="color:var(--muted)">privacy notice</a></div></div>
   </section>
 
@@ -362,7 +362,8 @@ Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; lev
 (function(){var f=document.getElementById('nlf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
 var em=f.email.value.trim(),ws=[].slice.call(f.querySelectorAll('input[name=w]:checked')).map(function(x){return x.value});
 if(!em||!ws.length){alert('Choose at least one newsletter.');return;}
-ws.forEach(function(u){var d=new FormData();d.append('email',em);d.append('tag','thethreatwatch');d.append('embed','1');
+var sw=ws.indexOf('swiss')>=0;ws=ws.filter(function(u){return u!=='swiss'});if(sw&&ws.indexOf('exploitwatch')<0)ws.push('exploitwatch');
+ws.forEach(function(u){var d=new FormData();d.append('email',em);d.append('tag',sw&&u==='exploitwatch'?'swissthreatwatch':'thethreatwatch');d.append('embed','1');
 fetch('https://buttondown.com/api/emails/embed-subscribe/'+u,{method:'POST',body:d,mode:'no-cors'}).catch(function(){});});
 f.hidden=true;document.getElementById('nlok').hidden=false;});})();
 </script>
