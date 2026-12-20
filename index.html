@@ -413,5 +413,9 @@ ws.forEach(function(u){var d=new FormData();d.append('email',em);d.append('tag',
 fetch('https://buttondown.com/api/emails/embed-subscribe/'+u,{method:'POST',body:d,mode:'no-cors'}).catch(function(){});});
 f.hidden=true;document.getElementById('nlok').hidden=false;});})();
 </script>
+<script>
+/* liens vers un autre site (ExploitWatch, AI Threat Watch, Swiss Threat Watch, sources) : nouvel onglet, le hub reste ouvert */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!a.host||a.host===location.host)return;a.target="_blank";a.rel="noopener";},true);
+</script>
 </body>
 </html>
