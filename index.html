@@ -91,7 +91,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lvlw{margin:30px auto 0;max-width:860px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .lvl{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;width:100%;box-sizing:border-box;max-width:860px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:14.5px}
 .lvl .badge{font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:8px;color:#fff;background:var(--c)}
-.lvl.high{--c:#da3633;border-color:#da363366}.lvl.elevated{--c:#d29922;border-color:#d2992266}.lvl.moderate{--c:#2ea043;border-color:#2ea04366}
+.lvl.high{--c:#da3633;border-color:#da363366}.lvl.elevated{--c:#d29922;border-color:#d2992266}.lvl.moderate{--c:#2ea043;border-color:#2ea04366}.lvl.na{--c:#6e7681;border-color:#6e768166}
 .lvl .f{color:var(--muted)}.lvl .f b{color:var(--text)}
 .rwg{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
 .big{font-size:40px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
@@ -339,9 +339,10 @@ const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World'};
 function level() {
   const t = D.ew && D.ew.threat && D.ew.threat[scope], el = document.getElementById('lvl');
   if (!t) { el.hidden = true; return; }
-  const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate'}[t.level] || t.level;
-  el.className = 'lvl ' + t.level; el.hidden = false;
-  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${fmt(t.incidents_7d)}</b> incident reports · <b>${fmt(t.kev_7d)}</b> newly exploited flaws${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}</span>`;
+  const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate', 'n/a': '⚪ Unknown'}[t.level] || t.level;
+  el.className = 'lvl ' + (t.level === 'n/a' ? 'na' : t.level); el.hidden = false;
+  const nv = v => v == null ? '–' : fmt(v);
+  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> newly exploited flaws${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
 }
 function ransom() {
   const all = D.ew && D.ew.ransomware, r = all && all[scope];
