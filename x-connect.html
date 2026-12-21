@@ -43,7 +43,7 @@ if (q.get('code')) {
     sessionStorage.setItem('xcv', cv); sessionStorage.setItem('xst', st);
     const ch = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(cv)));
     const u = new URL('https://x.com/i/oauth2/authorize');
-    Object.entries({response_type: 'code', client_id: CLIENT_ID, redirect_uri: REDIRECT, scope: 'tweet.read tweet.write users.read offline.access',
+    Object.entries({response_type: 'code', client_id: CLIENT_ID, redirect_uri: REDIRECT, scope: 'tweet.read tweet.write users.read media.write offline.access',
       state: st, code_challenge: ch, code_challenge_method: 'S256'}).forEach(([k, v]) => u.searchParams.set(k, v));
     location.href = u;
   };
