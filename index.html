@@ -9,8 +9,7 @@
 <meta property="og:title" content="The Threat Watch"><meta property="og:description" content="Cyber & AI threat intelligence, updated every hour: ExploitWatch, AI Threat Watch and Swiss Threat Watch."><meta property="og:url" content="https://thethreatwatch.com/"><meta property="og:type" content="website">
 <meta property="og:image" content="https://thethreatwatch.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Threat Watch: cyber and AI threat intelligence, updated every hour"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://thethreatwatch.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2358a6ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='2.2' fill='%23f85149'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/","description":"Cyber and AI threat intelligence, updated every hour.","hasPart":[{"@type":"WebSite","name":"ExploitWatch","url":"https://exploitwatch.net/"},{"@type":"WebSite","name":"AI Threat Watch","url":"https://aithreatwatch.net/"},{"@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/"}]}</script>
 <style>
 :root{--bg:#0a0d12;--panel:#121821;--panel2:#18212c;--line:#222c39;--text:#e6edf3;--muted:#8d99a8;--faint:#5f6d7e;
@@ -315,7 +314,7 @@ function cards() {
     const kp = card.querySelector('.kpis'), u = card.querySelector('.upd');
     if (!d) { kp.innerHTML = ''; u.textContent = ''; return; }
     if (k === 'ch') { const t = (d.threat || {}).ch || {}, g = l => (d.kpis.find(x => x.label.includes(l)) || {}).value;
-      kp.innerHTML = [[t.incidents_7d, 'Swiss incident reports · 7 d'], [t.ransomware, 'Ransomware claims · this week'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
+      kp.innerHTML = [[t.incidents_7d, 'Swiss incident reports · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
         .filter(x => x[0] != null).map(x => `<div class="k"><b>${fmt(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
       u.textContent = 'Updated ' + ago(d.generated); return; }
     kp.innerHTML = d.kpis.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
