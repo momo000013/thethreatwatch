@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://thethreatwatch.com/sitemap.xml
+Disallow: /x-connect.html
