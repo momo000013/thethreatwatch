@@ -245,7 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="site ch" href="https://swissthreatwatch.ch/" data-src="https://exploitwatch.net/summary.json">
       <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12.5 9l5 8.5 3-4.5L29 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5l2.5-4.5 2.6 4.4-1.6 1.1-1-1.4-1.3 1.2z" fill="currentColor"/></svg>
         <div><h2>Swiss Threat Watch</h2><p>Switzerland only · down to canton level</p></div></div>
-      <div class="kpis"><!--kpi:ch--><div class="k"><b>42</b><span>Swiss incident reports · 7 d</span></div><div class="k"><b>13</b><span>Ransomware claims · 7 d</span></div><!--/kpi:ch--></div>
+      <div class="kpis"><!--kpi:ch--><div class="k"><b>42</b><span>Swiss incidents active · 7 d</span></div><div class="k"><b>13</b><span>Ransomware claims · 7 d</span></div><!--/kpi:ch--></div>
       <div class="go"><span class="btn">Explore cantons, Swiss attacks, phishing →</span><div class="upd"></div></div>
     </a>
   </section>
@@ -307,7 +307,8 @@ function ticker() {
   (((a.attacks || {}).world) || []).slice(0, 4).forEach(x => it.push({k: 'ai', l: 'AI ATTACK', t: x.title, u: 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}));
   (((a.cves || {}).dangerous) || []).slice(0, 3).forEach(x => it.push({k: 'ai', l: 'AI CVE', t: `${x.cve} · ${x.what || ''}`, u: 'https://aithreatwatch.net/?cve=' + encodeURIComponent(x.cve)}));
   const el = document.getElementById('tk-move'); if (!it.length) { document.getElementById('ticker').hidden = true; return; }
-  const h = it.map(i => `<a href="${esc(i.u)}"><span class="tb t-${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
+  const seen = new Set();   // une affaire suisse figure aussi dans Monde et Europe : une seule fois dans le bandeau
+  const h = it.filter(i => !seen.has(i.u + i.t) && seen.add(i.u + i.t)).map(i => `<a href="${esc(i.u)}"><span class="tb t-${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
   el.innerHTML = h + h; el.style.setProperty('--tk-dur', `${Math.max(40, it.length * 7)}s`);
 }
 (() => { const b = document.getElementById('totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
@@ -325,7 +326,7 @@ function cards() {
     const kp = card.querySelector('.kpis'), u = card.querySelector('.upd');
     if (!d) { kp.innerHTML = ''; u.textContent = ''; return; }
     if (k === 'ch') { const t = (d.threat || {}).ch || {}, g = l => (d.kpis.find(x => x.label.includes(l)) || {}).value;
-      kp.innerHTML = [[t.incidents_7d, 'Swiss incident reports · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
+      kp.innerHTML = [[t.incidents_7d, 'Swiss incidents active · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
         .filter(x => x[0] != null).map(x => `<div class="k"><b>${fmt(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
       u.textContent = 'Updated ' + ago(d.generated); return; }
     kp.innerHTML = d.kpis.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
