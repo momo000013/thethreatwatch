@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://exploitwatch.net https://aithreatwatch.net https://buttondown.com; form-action 'self' https://buttondown.com https://exploitwatch.net; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://thethreatwatch.goatcounter.com https://exploitwatch.net https://aithreatwatch.net https://buttondown.com; form-action 'self' https://buttondown.com https://exploitwatch.net; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -452,5 +452,6 @@ f.hidden=true;document.getElementById('nlok').hidden=false;});})();
 /* liens vers un autre site (ExploitWatch, AI Threat Watch, Swiss Threat Watch, sources) : nouvel onglet, le hub reste ouvert */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!a.host||a.host===location.host)return;a.target="_blank";a.rel="noopener";},true);
 </script>
+<script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
