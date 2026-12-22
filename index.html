@@ -197,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 
   <section class="sec" id="attacks">
-    <div class="sec-h"><div><h2>Attacks right now</h2><p>Confirmed cyberattacks and AI-driven attacks reported in the last 14 days.</p></div>
+    <div class="sec-h"><div><h2>Attacks right now</h2><p>Cyber incidents and AI-driven attacks reported in the last 14 days. Reported does not mean confirmed: each incident shows its status.</p></div>
       <div class="seg" id="scope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="as">Asia</button><button data-v="af">Africa</button><button data-v="la">Latin America</button><button data-v="ch">Switzerland</button></div></div>
     <div class="att">
       <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a></div>
@@ -291,7 +291,7 @@ function attacks() {
     const el = document.getElementById('att-' + k), d = D[k];
     if (!d || !d.attacks) { el.innerHTML = '<div class="empty">Live list on the dashboard.</div>'; continue; }
     const list = d.attacks[scope] || [];
-    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${k === 'ew' ? (x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents') : 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date.slice(5))}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
+    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${k === 'ew' ? (x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents') : 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date.slice(5))}${x.status ? ' · ' + esc(x.status) : ''}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
       : `<div class="empty">No ${scope === 'ch' ? 'Swiss' : scope === 'eu' ? 'European' : scope === 'world' ? '' : SC_NAME[scope]} case reported in 14 days.</div>`;
   }
 }
@@ -363,7 +363,7 @@ function level() {
   const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate', 'n/a': '⚪ Unknown'}[t.level] || t.level;
   el.className = 'lvl ' + (t.level === 'n/a' ? 'na' : t.level); el.hidden = false;
   const nv = v => v == null ? '–' : fmt(v);
-  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> newly exploited flaws${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
+  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> newly exploited flaws${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
 }
 function ransom() {
   const all = D.ew && D.ew.ransomware, r = all && all[scope];
