@@ -459,9 +459,11 @@ var em=f.email.value.trim(),ws=[].slice.call(f.querySelectorAll('input[name=w]:c
 if(!em||!ws.length){alert('Choose at least one newsletter.');return;}
 var sw=ws.indexOf('swiss')>=0,ew=ws.indexOf('exploitwatch')>=0;ws=ws.filter(function(u){return u!=='swiss'});if(sw&&!ew)ws.push('exploitwatch');
 /* tags (compte ExploitWatch) : swissthreatwatch = Suisse seule (mercredi), swiss-and-exploitwatch = les deux (lundi + mercredi), thethreatwatch = ExploitWatch seule (lundi) */
-ws.forEach(function(u){var d=new FormData();d.append('email',em);d.append('tag',u!=='exploitwatch'?'thethreatwatch':sw?(ew?'swiss-and-exploitwatch':'swissthreatwatch'):'thethreatwatch');d.append('embed','1');
-fetch('https://buttondown.com/api/emails/embed-subscribe/'+u,{method:'POST',body:d,mode:'no-cors'}).catch(function(){});});
-f.hidden=true;document.getElementById('nlok').hidden=false;});})();
+var ok=document.getElementById('nlok');Promise.all(ws.map(function(u){var d=new FormData();d.append('email',em);d.append('tag',u!=='exploitwatch'?'thethreatwatch':sw?(ew?'swiss-and-exploitwatch':'swissthreatwatch'):'thethreatwatch');d.append('embed','1');
+return fetch('https://buttondown.com/api/emails/embed-subscribe/'+u,{method:'POST',body:d,mode:'no-cors'});})).then(function(){
+f.hidden=true;ok.hidden=false;}).catch(function(){
+/* rien n'est parti (réseau, bloqueur) : le formulaire reste et on le dit */
+alert('The request could not be sent. Check your connection or ad blocker, then try again.');});});})();
 </script>
 <script>
 /* liens vers un autre site (ExploitWatch, AI Threat Watch, Swiss Threat Watch, sources) : nouvel onglet, le hub reste ouvert */
