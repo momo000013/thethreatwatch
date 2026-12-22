@@ -96,6 +96,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lvl .badge{font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:8px;color:#fff;background:var(--c)}
 .lvl.high{--c:#da3633;border-color:#da363366}.lvl.elevated{--c:#d29922;border-color:#d2992266}.lvl.moderate{--c:#2ea043;border-color:#2ea04366}.lvl.na{--c:#6e7681;border-color:#6e768166}
 .lvl .f{color:var(--muted)}.lvl .f b{color:var(--text)}
+.lvlx{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:left;font-size:13px;color:var(--muted)}
+.lvlx div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-width:0}.lvlx b{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.lvlx strong{color:var(--text)}.lvlx a{display:block;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvlx a:hover{color:var(--blue)}
+@media (max-width:760px){.lvlx{grid-template-columns:1fr}}
 .rwg{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
 .big{font-size:40px;font-weight:800;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}.big small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
 .gl{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.gl:first-of-type{border-top:0}.gl span{font:12.5px var(--mono);color:var(--muted)}
@@ -177,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lead">Three free, independent threat-intelligence dashboards. <b>ExploitWatch</b> tracks exploited flaws, ransomware and cyber incidents in the world, Europe and Switzerland. <b>AI Threat Watch</b> tracks how AI is attacked and how attackers use AI. <b>Swiss Threat Watch</b> brings everything about Switzerland together, down to canton level.</p>
     <div class="cta"><a class="btn bl" href="https://exploitwatch.net/">Open ExploitWatch →</a><a class="btn vi" href="https://aithreatwatch.net/">Open AI Threat Watch →</a><a class="btn tq" href="https://swissthreatwatch.ch/">Open Swiss Threat Watch →</a></div>
     <form class="nl" action="https://exploitwatch.net/" method="get" target="_blank" role="search" style="max-width:560px;margin:14px auto 0"><input type="search" name="q" required placeholder="Search a CVE, product, group or company" aria-label="Search ExploitWatch"><button>Search</button></form>
-    <div class="lvlw"><div class="seg" id="gscope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="ch">Switzerland</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a></div>
+    <div class="lvlw"><div class="seg" id="gscope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="ch">Switzerland</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a><div class="lvlx" id="lvlx" hidden></div></div>
   </section>
 
 
@@ -344,8 +348,15 @@ function srcs() {
 document.querySelectorAll('#scope button').forEach(b => b.onclick = () => setScope(b.dataset.v));
 const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World'};
 function level() {
-  const t = D.ew && D.ew.threat && D.ew.threat[scope], el = document.getElementById('lvl');
-  if (!t) { el.hidden = true; return; }
+  const t = D.ew && D.ew.threat && D.ew.threat[scope], el = document.getElementById('lvl'), x = document.getElementById('lvlx');
+  if (!t) { el.hidden = true; x.hidden = true; return; }
+  x.hidden = !(t.why && t.trend && t.last24);
+  if (!x.hidden) {
+    const d = t.trend.new_7d - t.trend.prev_7d, n = t.last24, k = n.kev || [];
+    x.innerHTML = `<div><b>Why this level</b>${t.why.length ? t.why.map(esc).join('<br>') : 'A data source is down.'}</div>`
+      + `<div><b>Trend · 7 days</b><strong>${d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '= 0'}</strong> · ${fmt(t.trend.new_7d)} new incident reports, ${fmt(t.trend.prev_7d)} the 7 days before</div>`
+      + `<div><b>Last 24 hours</b><strong>${fmt(n.incidents)}</strong> new incident report${n.incidents === 1 ? '' : 's'} · <strong>${k.length}</strong> new exploited flaw${k.length === 1 ? '' : 's'}${k.length ? ' (' + k.slice(0, 2).map(esc).join(', ') + ')' : ''}${n.titles.map(s => `<a href="${esc(s.link)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.title)}</a>`).join('')}</div>`;
+  }
   const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate', 'n/a': '⚪ Unknown'}[t.level] || t.level;
   el.className = 'lvl ' + (t.level === 'n/a' ? 'na' : t.level); el.hidden = false;
   const nv = v => v == null ? '–' : fmt(v);
