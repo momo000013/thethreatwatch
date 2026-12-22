@@ -1,0 +1,33 @@
+name: Uptime check
+# Toutes les heures : les 5 sites répondent-ils (HTTPS valide, code 200) ? Sinon, une issue GitHub est ouverte (avertissement par e-mail).
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/uptime.yml]
+permissions:
+  issues: write
+concurrency: { group: uptime, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          down=""
+          for u in https://thethreatwatch.com/ https://exploitwatch.net/ https://aithreatwatch.net/ https://swissthreatwatch.ch/ https://cyberlabx.ch/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 30 --retry-all-errors --max-time 30 "$u" || true)
+            echo "$u $code"
+            [ "$code" = 200 ] || down="$down $u ($code)"
+          done
+          open=$(gh issue list --state open --search "Site down in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$down" ]; then
+            [ -n "$open" ] || gh issue create --title "Site down:$down" --body "Checked $(date -u '+%F %H:%M') UTC. Down:$down"
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "All sites answer again ($(date -u '+%F %H:%M') UTC)."
+          fi
