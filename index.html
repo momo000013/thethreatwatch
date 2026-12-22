@@ -170,6 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1>Know what is attacked.<br><span class="b">Before it hits you.</span></h1>
     <p class="lead">Three free, independent threat-intelligence dashboards. <b>ExploitWatch</b> tracks exploited flaws, ransomware and cyber incidents in the world, Europe and Switzerland. <b>AI Threat Watch</b> tracks how AI is attacked and how attackers use AI. <b>Swiss Threat Watch</b> brings everything about Switzerland together, down to canton level.</p>
     <div class="cta"><a class="btn bl" href="https://exploitwatch.net/">Open ExploitWatch →</a><a class="btn vi" href="https://aithreatwatch.net/">Open AI Threat Watch →</a><a class="btn tq" href="https://swissthreatwatch.ch/">Open Swiss Threat Watch →</a></div>
+    <form class="nl" action="https://exploitwatch.net/" method="get" target="_blank" role="search" style="max-width:560px"><input type="search" name="q" required placeholder="Search a CVE, product, group or company" aria-label="Search ExploitWatch"><button>Search</button></form>
     <div class="lvlw"><div class="seg" id="gscope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="ch">Switzerland</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a></div>
   </section>
 
@@ -179,7 +180,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section class="sec" id="map">
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><span class="live" id="map-l">Switzerland</span></div>
-    <div class="box rw mapc"><div><div id="tmap"><div class="skel" style="height:220px"></div></div>
+    <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
       <div class="mleg"><span><i></i>fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</span><span><span class="chl"></span>Switzerland</span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><a class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
   </section>
@@ -369,13 +370,15 @@ fetch('world.json').then(r => r.json()).then(j => { MAP = j; tmap(); }).catch(()
 const RN = (() => { try { return new Intl.DisplayNames(['en'], {type: 'region'}); } catch (e) { return null; } })();
 const cname = cc => (RN && RN.of(cc)) || cc;
 const EUS = new Set('AL AD AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA XK'.split(' '));
+let MIND = 'all';
+document.querySelectorAll('#mind button').forEach(b => b.onclick = () => { MIND = b.dataset.v; document.querySelectorAll('#mind button').forEach(x => x.classList.toggle('on', x === b)); tmap(); });
 function tmap() {
   const el = document.getElementById('tmap'); if (!el || !MAP || !D.ew) return;
   document.getElementById('map-l').textContent = SC_NAME[scope];
   const M = MAP, P = (lat, lon) => [(lon - M.lon0) * M.k * M.S, (M.lat1 - lat) * M.S];
   const em = (D.ew && D.ew.map) || {}, am = (D.ai && D.ai.map) || {};
   const ccs = new Set([...Object.keys(em), ...Object.keys(am)]);
-  const sc = {}; ccs.forEach(cc => { const e = em[cc] || {}; sc[cc] = (e.rw || 0) + (e.inc || 0) + (am[cc] || 0); });
+  const sc = {}; ccs.forEach(cc => { const e = em[cc] || {}; const v = {rw: e.rw || 0, inc: e.inc || 0, ai: am[cc] || 0}; sc[cc] = MIND === 'all' ? v.rw + v.inc + v.ai : v[MIND]; });
   const NEAR = new Set(['CH', 'FR', 'DE', 'IT', 'AT', 'LI']);
   const inScope = cc => scope === 'world' ? true : scope === 'ch' ? NEAR.has(cc) : EUS.has(cc);
   const vis = Object.keys(sc).filter(cc => sc[cc] > 0 && inScope(cc)).sort((a, b) => sc[b] - sc[a]);
@@ -395,7 +398,7 @@ function tmap() {
   el.querySelectorAll('.wc').forEach(p => p.onclick = () => { location.href = 'https://exploitwatch.net/?c=' + p.dataset.cc; });
   document.getElementById('tl-h').textContent = scope === 'ch' ? 'Switzerland & neighbours' : `Most targeted · ${SC_NAME[scope]}`;
   const top = vis.slice(0, 6); if (scope !== 'world' && !top.includes('CH') && sc.CH) top.push('CH');
-  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === 'CH' ? 'ch' : ''}" href="https://exploitwatch.net/?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc.</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
+  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === 'CH' ? 'ch' : ''}" href="https://exploitwatch.net/?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc. · ${am[cc] || 0} AI</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
 }
 function setScope(v) {
   scope = v;
