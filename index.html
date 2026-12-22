@@ -135,7 +135,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .nl-ch{flex:1 1 100%;display:grid;gap:6px;font-size:13px;color:var(--muted)}.nl-ch label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.nl-ch input{flex:none;margin-top:2px;accent-color:var(--blue2)}.nl-ok{font-size:13px;color:var(--green,#3fb950);margin-top:8px}
 .nl-note{font-size:12px;color:var(--faint);margin-top:8px}
 @media (max-width:860px){.rwg{grid-template-columns:1fr}}
-.mapc{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:center}
+.mapc{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:center}
+.mapc .tl a{flex-wrap:wrap;row-gap:2px}.mapc .tl .v{flex-basis:100%;text-align:left;padding-left:28px}
+#mind button[hidden]{display:none}.tmap.cant{max-height:520px}.tmap.cant .cn{stroke:#0a0d12;stroke-width:1.2;cursor:pointer}.tmap.cant .cn:hover{stroke:#e6edf3}.tmap.cant text{font-size:13px}
 .tmap{width:100%;height:auto;display:block}
 .tmap .wc{fill:#1d2633;stroke:#0a0d12;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}.tmap .wc:hover{stroke:#e6edf3;stroke-width:1.4}
 .tmap .wc.ch{stroke:#e3b341;stroke-width:2.2}
@@ -145,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tl{counter-reset:n}.tl a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}.tl a:first-child{border-top:0}
 .tl a:before{counter-increment:n;content:counter(n);font:600 12px var(--mono);color:var(--faint);width:18px}.tl a span:first-of-type{flex:1}.tl a:hover{color:var(--red)}.tl .v{font:12px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
 .tl a.ch{color:var(--amber)}
-@media (max-width:860px){.mapc{grid-template-columns:1fr}}
+@media (max-width:860px){.mapc{grid-template-columns:minmax(0,1fr)}}
 .topb{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:linear-gradient(90deg,rgba(47,129,247,.14),rgba(124,58,237,.14));border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:26px 0 0}
 .topb .fire{font-size:30px}.topb b{display:block;font-size:17px}.topb span{color:var(--muted);font-size:13.5px}.topb .bs{display:flex;gap:8px;flex-wrap:wrap}
 @media (max-width:860px){.topb{grid-template-columns:1fr}.topb .fire{display:none}}
@@ -174,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h1>Know what is attacked.<br><span class="b">Before it hits you.</span></h1>
     <p class="lead">Three free, independent threat-intelligence dashboards. <b>ExploitWatch</b> tracks exploited flaws, ransomware and cyber incidents in the world, Europe and Switzerland. <b>AI Threat Watch</b> tracks how AI is attacked and how attackers use AI. <b>Swiss Threat Watch</b> brings everything about Switzerland together, down to canton level.</p>
     <div class="cta"><a class="btn bl" href="https://exploitwatch.net/">Open ExploitWatch →</a><a class="btn vi" href="https://aithreatwatch.net/">Open AI Threat Watch →</a><a class="btn tq" href="https://swissthreatwatch.ch/">Open Swiss Threat Watch →</a></div>
-    <form class="nl" action="https://exploitwatch.net/" method="get" target="_blank" role="search" style="max-width:560px"><input type="search" name="q" required placeholder="Search a CVE, product, group or company" aria-label="Search ExploitWatch"><button>Search</button></form>
+    <form class="nl" action="https://exploitwatch.net/" method="get" target="_blank" role="search" style="max-width:560px;margin:14px auto 0"><input type="search" name="q" required placeholder="Search a CVE, product, group or company" aria-label="Search ExploitWatch"><button>Search</button></form>
     <div class="lvlw"><div class="seg" id="gscope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="ch">Switzerland</button></div><a class="lvl" id="lvl" href="https://exploitwatch.net/" hidden></a></div>
   </section>
 
@@ -185,8 +187,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="sec" id="map">
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><span class="live" id="map-l">Switzerland</span></div>
     <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
-      <div class="mleg"><span><i></i>fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</span><span><span class="chl"></span>Switzerland</span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
-      <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><a class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
+      <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span><span class="chl"></span>Switzerland</span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
+      <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
   </section>
 
   <section class="sec" id="attacks">
@@ -374,11 +376,35 @@ fetch('world.json').then(r => r.json()).then(j => { MAP = j; tmap(); }).catch(()
 const RN = (() => { try { return new Intl.DisplayNames(['en'], {type: 'region'}); } catch (e) { return null; } })();
 const cname = cc => (RN && RN.of(cc)) || cc;
 const EUS = new Set('AL AD AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA XK'.split(' '));
-let MIND = 'all';
+let MIND = 'all', CM = null, SW = null, SWL = false;
+const CANT = {ZH:'Zurich',BE:'Bern',LU:'Lucerne',UR:'Uri',SZ:'Schwyz',OW:'Obwalden',NW:'Nidwalden',GL:'Glarus',ZG:'Zug',FR:'Fribourg',SO:'Solothurn',BS:'Basel-Stadt',BL:'Basel-Landschaft',SH:'Schaffhausen',AR:'Appenzell AR',AI:'Appenzell AI',SG:'St. Gallen',GR:'Graubünden',AG:'Aargau',TG:'Thurgau',TI:'Ticino',VD:'Vaud',VS:'Valais',NE:'Neuchâtel',GE:'Geneva',JU:'Jura'};
+/* Vue Suisse : carte des cantons (actualités des 30 derniers jours) */
+function chmap(el) {
+  if (!SWL) { SWL = true; Promise.all([fetch('cantons.json').then(r => r.json()), fetch('https://exploitwatch.net/swiss.json', {cache: 'no-cache'}).then(r => r.json())]).then(([m, s]) => { CM = m; SW = s; tmap(); }).catch(() => { SWL = false; }); }
+  if (!CM || !SW) { el.innerHTML = '<div class="empty">Map loading…</div>'; return; }
+  const n = {}, since = Date.now() - 30 * 864e5;
+  SW.stories.filter(c => new Date(c.first) > since && (MIND === 'inc' ? c.category === 'incident' : MIND === 'ai' ? c.ai : true)).forEach(c => {
+    const set = new Set((c.places || []).map(p => ((SW.place_index || {})[p] || [])[2]).filter(Boolean)); if (c.valais) set.add('VS');
+    set.forEach(k => { n[k] = (n[k] || 0) + 1; }); });
+  const max = Math.max(1, ...Object.values(n));
+  const paths = Object.entries(CM.cantons).map(([k, d]) => `<path class="cn" data-c="${k}" d="${d}" fill="${n[k] ? `rgba(248,81,73,${(.22 + .73 * Math.sqrt(n[k] / max)).toFixed(2)})` : '#1d2633'}"><title>${esc(CANT[k] || k)} · ${n[k] || 0} stories (30 d)</title></path>`).join('');
+  el.innerHTML = `<svg class="tmap cant" viewBox="0 0 ${CM.W} ${CM.H}" role="img" aria-label="Cyber news by Swiss canton"><g>${paths}</g><path d="${CM.lakes}" fill="#0a0d12" opacity=".85" pointer-events="none"/><g class="lbl"></g></svg>`;
+  el.querySelectorAll('.cn').forEach(pa => { const k = pa.dataset.c; pa.onclick = () => { location.href = 'https://swissthreatwatch.ch/#cantons'; };
+    if (!n[k]) return; const b = pa.getBBox(); if (b.width < 28 && n[k] < max / 3) return;
+    el.querySelector('.lbl').insertAdjacentHTML('beforeend', `<text x="${(b.x + b.width / 2).toFixed(0)}" y="${(b.y + b.height / 2 + 5).toFixed(0)}" text-anchor="middle">${k} · ${n[k]}</text>`); });
+  document.getElementById('tl-h').textContent = 'Cantons · last 30 days';
+  document.getElementById('tlist').innerHTML = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `<a href="https://swissthreatwatch.ch/#cantons"><span>${esc(CANT[k] || k)}</span><span class="v">${v} stor${v > 1 ? 'ies' : 'y'}</span></a>`).join('') || '<div class="empty">No canton named in this period.</div>';
+}
 document.querySelectorAll('#mind button').forEach(b => b.onclick = () => { MIND = b.dataset.v; document.querySelectorAll('#mind button').forEach(x => x.classList.toggle('on', x === b)); tmap(); });
 function tmap() {
   const el = document.getElementById('tmap'); if (!el || !MAP || !D.ew) return;
   document.getElementById('map-l').textContent = SC_NAME[scope];
+  const rwb = document.querySelector('#mind [data-v="rw"]'); if (rwb) rwb.hidden = scope === 'ch';
+  const ch = scope === 'ch';
+  document.getElementById('mleg-t').textContent = ch ? 'fewer → more news stories per canton · last 30 days' : 'fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks';
+  document.querySelectorAll('.mleg > span:not(:first-child)').forEach(x => x.style.display = ch ? 'none' : '');
+  const more = document.getElementById('tl-more'); if (more) { more.textContent = ch ? 'Explore the cantons →' : 'All countries →'; more.href = ch ? 'https://swissthreatwatch.ch/#cantons' : (more.dataset.h || (more.dataset.h = more.href)); }
+  if (scope === 'ch') { if (MIND === 'rw') { document.querySelector('#mind [data-v="all"]').click(); return; } return chmap(el); }
   const M = MAP, P = (lat, lon) => [(lon - M.lon0) * M.k * M.S, (M.lat1 - lat) * M.S];
   const em = (D.ew && D.ew.map) || {}, am = (D.ai && D.ai.map) || {};
   const ccs = new Set([...Object.keys(em), ...Object.keys(am)]);
