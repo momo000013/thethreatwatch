@@ -162,6 +162,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:520px){header .wrap{padding:0 16px;gap:10px}.brand span{display:none}.brand strong{white-space:nowrap;font-size:15px}.srcs{font-size:10px}.srcs span{display:none}.srcs a:after{content:attr(data-t);color:var(--faint)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .seg{flex-wrap:wrap}
+/* 22.12 : sur téléphone les liens sources passent à la ligne au lieu d'élargir la page */
+@media (max-width:700px){header .wrap{flex-wrap:wrap;height:auto;min-height:56px;padding-top:6px;padding-bottom:6px;row-gap:6px}.srcs{flex:1 1 100%;flex-wrap:wrap;min-width:0}}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
