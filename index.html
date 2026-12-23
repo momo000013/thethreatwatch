@@ -223,7 +223,7 @@ html,body{overflow-x:clip}
   <section class="sec" id="cves">
     <div class="sec-h"><div><h2>Vulnerabilities to patch</h2><p>CVSS = severity (0–10) · EPSS = probability of exploitation in the next 30 days.</p></div></div>
     <div class="cvg">
-      <div class="box ew"><h3>Newly exploited in the wild</h3><div id="cv-kev"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#vulnerabilities">All exploited CVEs →</a></div>
+      <div class="box ew"><h3>Newly added to CISA KEV</h3><div id="cv-kev"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#vulnerabilities">All exploited CVEs →</a></div>
       <div class="box ew"><h3>Most likely to be exploited</h3><div id="cv-epss"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#vulnerabilities">Prioritise patching →</a></div>
       <div class="box ai"><h3>Flaws in AI tools</h3><div id="cv-ai"><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/#cves">All AI CVEs →</a></div>
     </div>
@@ -376,7 +376,7 @@ function level() {
   const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate', 'n/a': '⚪ Unknown'}[t.level] || t.level;
   el.className = 'lvl ' + (t.level === 'n/a' ? 'na' : t.level); el.hidden = false;
   const nv = v => v == null ? '–' : fmt(v);
-  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> newly exploited flaws${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
+  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> flaws added to CISA KEV${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
 }
 function ransom() {
   const all = D.ew && D.ew.ransomware, r = all && all[scope];
