@@ -72,7 +72,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--faint);f
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer a{color:var(--muted)}footer a:hover{color:var(--text)}
 
 .sec{margin:34px 0;scroll-margin-top:108px!important}.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.sec-h:has(.scopes){flex-direction:column;align-items:stretch}.scopes{align-self:center;justify-content:center}.scrow{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:center}.cpick{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);color:var(--muted)}.cpick select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 13.5px Inter,sans-serif;max-width:210px}
+.sec-h:has(.scopes){flex-direction:column;align-items:stretch}.scopes{align-self:center;justify-content:center}.scrow{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;align-items:center}.scl{gap:.6ch;white-space:nowrap;color:var(--muted);text-decoration:none}.scl:hover{color:var(--text)}.cpick{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);color:var(--muted)}.cpick select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 13.5px Inter,sans-serif;max-width:210px}
 .sec-h h2{margin:0;font-size:24px;letter-spacing:-.01em}.sec-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
 .seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:8px;font-size:13.5px;color:var(--muted)}.seg button.on{background:var(--panel2);color:var(--text);font-weight:600}
@@ -210,7 +210,7 @@ html,body{overflow-x:clip}
 
   <section class="sec" id="attacks">
     <div class="sec-h"><div><h2>Attacks right now</h2><p>Cyber incidents and AI-driven attacks reported in the last 14 days. Reported does not mean confirmed: each incident shows its status.</p></div>
-      <div class="seg scopes" id="scope"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="as">Asia</button><button data-v="af">Africa</button><button data-v="la">Latin America</button><button data-v="ch">Switzerland</button></div></div>
+      <a class="live scl" href="#map" title="Change the region above the map"><span class="scn">World</span> · change ↑</a></div>
     <div class="att">
       <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a></div>
       <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/#news">All AI attacks →</a></div>
@@ -231,7 +231,7 @@ html,body{overflow-x:clip}
   </section>
 
   <section class="sec" id="ransomware">
-    <div class="sec-h"><div><h2>Ransomware</h2><p>Victims claimed on ransomware leak sites (claims, not verified breaches).</p></div><div class="seg scopes" role="group" aria-label="Region"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="as">Asia</button><button data-v="af">Africa</button><button data-v="la">Latin America</button><button data-v="ch">Switzerland</button></div></div>
+    <div class="sec-h"><div><h2>Ransomware</h2><p>Victims claimed on ransomware leak sites (claims, not verified breaches).</p></div><a class="live scl" href="#map" title="Change the region above the map"><span class="scn">World</span> · change ↑</a></div>
     <div class="rwg">
       <div class="box rw"><h3 id="rw-h1">Victims</h3><div id="rw-ch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#ransomware">Ransomware details →</a></div>
       <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#groups">Group profiles →</a></div>
@@ -491,6 +491,7 @@ function cpick() {
 function setScope(v) {
   scope = v;
   document.querySelectorAll('.scopes button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  document.querySelectorAll('.scn').forEach(x => x.textContent = SC_NAME[v]);
   level(); attacks(); ransom(); tmap();
 }
 /* les blocs du dessus changent de hauteur : on garde le bouton cliqué au même endroit à l'écran */
