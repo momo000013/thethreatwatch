@@ -83,6 +83,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .box h3{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
 .row{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
 .row:first-of-type{border-top:0}.row:hover .t{color:var(--acc)}.row .t{flex:1}.row .m{font:11.5px var(--mono);color:var(--faint);white-space:nowrap}
+#attacks .box{display:flex;flex-direction:column}.opn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}.opn .more{margin-top:0}.opn .btn{padding:9px 14px;border-radius:9px;font-size:14px;white-space:nowrap}
 .more{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--acc);font-weight:600}
 .cvg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -212,8 +213,8 @@ html,body{overflow-x:clip}
     <div class="sec-h"><div><h2>Attacks right now</h2><p>Cyber incidents and AI-driven attacks reported in the last 14 days. Reported does not mean confirmed: each incident shows its status.</p></div>
       <a class="live scl" href="#map" title="Change the region above the map"><span class="scn">World</span> · change ↑</a></div>
     <div class="att">
-      <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a></div>
-      <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><a class="more" href="https://aithreatwatch.net/#news">All AI attacks →</a></div>
+      <div class="box ew"><h3>Cyberattacks · ExploitWatch</h3><div id="att-ew"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><div class="opn"><a class="more" href="https://exploitwatch.net/#incidents">All incidents →</a><a class="btn bl" href="https://exploitwatch.net/">Open ExploitWatch →</a></div></div>
+      <div class="box ai"><h3>AI-driven attacks · AI Threat Watch</h3><div id="att-ai"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><div class="opn"><a class="more" href="https://aithreatwatch.net/#news">All AI attacks →</a><a class="btn vi" href="https://aithreatwatch.net/">Open AI Threat Watch →</a></div></div>
     </div>
     <a class="swiss" href="https://swissthreatwatch.ch/">
       <div><h3>Swiss Threat Watch<small>Switzerland only</small></h3><p>Cyberattacks by canton, ransomware against Swiss organisations, AI-driven attacks, phishing imitating Swiss brands, exposure and patches, in one place.</p><ul id="sw-list"></ul></div>
