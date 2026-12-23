@@ -83,7 +83,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .box h3{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
 .row{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
 .row:first-of-type{border-top:0}.row:hover .t{color:var(--acc)}.row .t{flex:1}.row .m{font:11.5px var(--mono);color:var(--faint);white-space:nowrap}
-#attacks .box{display:flex;flex-direction:column}.opn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}.opn .more{margin-top:0}.opn .btn{padding:9px 14px;border-radius:9px;font-size:14px;white-space:nowrap}
+#attacks .box{display:flex;flex-direction:column}#attacks .box{transition:border-color .2s,box-shadow .2s}#attacks .box:hover{border-color:var(--acc);box-shadow:0 10px 40px -18px var(--acc)}.opn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}.opn .more{margin-top:0}.opn .btn{padding:9px 14px;border-radius:9px;font-size:14px;white-space:nowrap}
 .more{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--acc);font-weight:600}
 .cvg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -203,7 +203,7 @@ html,body{overflow-x:clip}
     <div class="bs"><span class="btn bl" onclick="event.preventDefault();location.href='https://exploitwatch.net/top/2026.html'">All software →</span><span class="btn vi" onclick="event.preventDefault();location.href='https://aithreatwatch.net/top/2026.html'">AI tools →</span></div></a>
 
   <section class="sec" id="map">
-    <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><div class="scrow"><div class="seg scopes" role="group" aria-label="Region"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="as">Asia</button><button data-v="af">Africa</button><button data-v="la">Latin America</button><button data-v="ch">Switzerland</button></div><label class="cpick">Country profile <select id="c-pick"><option value="">Choose a country…</option></select></label></div></div>
+    <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><div class="scrow"><div class="seg scopes" role="group" aria-label="Region"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="na">North America</button><button data-v="la">Latin America</button><button data-v="as">Asia</button><button data-v="me">Middle East</button><button data-v="af">Africa</button><button data-v="oc">Oceania</button><button data-v="ch">Switzerland</button></div><label class="cpick">Country profile <select id="c-pick"><option value="">Choose a country…</option></select></label></div></div>
     <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
       <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><p class="tlnote" id="tl-note"></p><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
@@ -279,10 +279,16 @@ html,body{overflow-x:clip}
 
   <section class="why">
     <div><b>Every hour</b><span>Collected automatically from official and press sources, rebuilt hourly.</span></div>
-    <div><b>World, regions, Switzerland</b><span>One click switches every view: Swiss cantons and brands, European, Asian, African or Latin American countries, or the whole world.</span></div>
+    <div><b>World, regions, Switzerland</b><span>One click switches every view: Swiss cantons and brands, any region of the world, or the whole world.</span></div>
     <div><b>Exploited, not just published</b><span>CISA KEV, EPSS and public exploits to show what is really used by attackers.</span></div>
     <div><b>Free &amp; independent</b><span>No account, no ads, no tracking. Every item links to its original source.</span></div>
   </section>
+<section id="about-data" style="border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin:34px 0 26px">
+<h2 style="font-size:18px;margin:0 0 8px">About our data</h2>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--muted)"><b>Where it comes from.</b> Public sources only: official bodies (CISA, NIST NVD, FIRST EPSS, ENISA, national cyber agencies), security organisations (Ransomware.live, abuse.ch, Cloudflare Radar) and the press. Every item links to its original source.</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--muted)"><b>What can be wrong.</b> Collection and sorting are automatic. An item can be missing, late, counted twice or placed in the wrong category or country. Totals can also differ between our sites: they do not all refresh at the same minute, and two views may cover a different period or scope.</p>
+<p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted)"><b>What we do about it.</b> We check the data every day and correct confirmed errors as quickly as we can. Seen something wrong? <a href="mailto:contact@thethreatwatch.com?subject=Correction%20The%20Threat%20Watch">Tell us</a>. How we count: <a href="https://exploitwatch.net/methodology.html">methodology</a>.</p>
+</section>
 </main>
 
 <footer style="font-size:12px"><div class="wrap" style="gap:10px">
@@ -364,8 +370,8 @@ function srcs() {
     a.title = 'Source: ' + (k === 'ch' ? 'https://exploitwatch.net/swiss.json' : SRC[k]) + ' · updated ' + t.toLocaleString() + ' (' + ago(d.generated) + ')';
   }
 }
-const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World', as: 'Asia', af: 'Africa', la: 'Latin America'};
-const RSET = {as: new Set('CN JP KR IN SG TW HK ID TH VN MY PH PK BD LK NP KZ KH MM'.split(' ')), af: new Set('ZA NG EG MA LY KE DZ TN GH CI SN CM ET TZ UG RW AO MU ZM ZW'.split(' ')), la: new Set('MX BR AR CL CO PE VE EC UY PY BO GT CR PA DO CU'.split(' '))};
+const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World', na: 'North America', la: 'Latin America', as: 'Asia', me: 'Middle East', af: 'Africa', oc: 'Oceania'};
+const RSET = {na: new Set(['US', 'CA']), me: new Set('TR IL AE SA IR QA'.split(' ')), oc: new Set(['AU', 'NZ']), as: new Set('CN JP KR IN SG TW HK ID TH VN MY PH PK BD LK NP KZ KH MM'.split(' ')), af: new Set('ZA NG EG MA LY KE DZ TN GH CI SN CM ET TZ UG RW AO MU ZM ZW'.split(' ')), la: new Set('MX BR AR CL CO PE VE EC UY PY BO GT CR PA DO CU'.split(' '))};
 function level() {
   const t = D.ew && D.ew.threat && D.ew.threat[scope], el = document.getElementById('lvl'), x = document.getElementById('lvlx');
   if (!t) { el.hidden = true; x.hidden = true; return; }
@@ -469,7 +475,7 @@ function tmap() {
   const inScope = cc => scope === 'world' ? true : scope === 'ch' ? NEAR.has(cc) : scope === 'eu' ? EUS.has(cc) : RSET[scope].has(cc);
   const vis = Object.keys(sc).filter(cc => sc[cc] > 0 && inScope(cc)).sort((a, b) => sc[b] - sc[a]);
   const max = Math.max(1, ...vis.map(cc => sc[cc]));
-  const BOX = {world: [[80, -170], [-56, 190]], eu: [[71.5, -12], [34.5, 42]], as: [[56, 58], [-12, 150]], af: [[38, -20], [-36, 55]], la: [[34, -118], [-56, -34]]};
+  const BOX = {world: [[80, -170], [-56, 190]], eu: [[71.5, -12], [34.5, 42]], as: [[56, 58], [-12, 150]], af: [[38, -20], [-36, 55]], la: [[34, -118], [-56, -34]], na: [[74, -170], [15, -50]], me: [[43, 24], [11, 65]], oc: [[-8, 110], [-48, 180]]};
   const [a, b] = (BOX[scope] || [[55, 0], [42.5, 19]]).map(x => P(...x));
   const vb = [a[0], a[1], b[0] - a[0], b[1] - a[1]];
   const tip = cc => { const e = em[cc] || {}; return `${cname(cc)} · ${e.rw || 0} ransomware victims (30 d) · ${e.inc || 0} incident reports (14 d)${am[cc] ? ` · ${am[cc]} AI attacks` : ''}${e.web != null ? ` · ${e.web.toFixed(2)} % of web attacks` : ''}`; };
