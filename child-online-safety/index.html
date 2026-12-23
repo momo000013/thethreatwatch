@@ -120,4 +120,5 @@ const show=l=>{document.documentElement.lang=l;pick.value=l};
 pick.onchange=()=>show(pick.value);
 const asked=new URLSearchParams(location.search).get('lang');
 const mine=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>L.includes(x));
-show(L.includes(asked)?asked:mine||'en');</script></body></html>
+show(L.includes(asked)?asked:mine||'en');</script><div data-social="ttw" style="text-align:center;padding:22px 16px 26px;font-size:14px;line-height:1.9;opacity:.85">The Threat Watch: <a href="https://x.com/TheThreatWatch" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/thethreatwatch/" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">Bluesky</a></div>
+</body></html>
