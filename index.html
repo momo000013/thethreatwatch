@@ -236,6 +236,7 @@ html,body{overflow-x:clip}
       <div class="box rw"><h3 id="rw-h2">Most active groups</h3><div id="rw-gch"><div class="skel"></div></div><a class="more" href="https://exploitwatch.net/#groups">Group profiles →</a></div>
       <div class="box rw"><h3 id="rw-h3">Most targeted countries</h3><div id="rw-gw"><div class="skel"></div></div></div>
     </div>
+    <div class="box rw" id="rw-cmp" style="margin-top:16px" hidden><h3>Switzerland and the rest of Europe · trend</h3><div id="rw-cmp-b"></div><p class="empty" style="padding:8px 0 0">Same source and same counting for every country. The Swiss figure is small, so one active group can change it a lot: compare the direction, not the size of the change.</p></div>
     <p class="srcl">Source: <a href="https://www.ransomware.live/">Ransomware.live</a> · claims posted by the groups themselves, organisations are never named here. Go further: <a href="https://www.ransomware.live/cyberattacks">attacks in the press</a> · <a href="https://www.ransomware.live/nego">ransom negotiations</a> · <a href="https://www.ransomware.live/8k">SEC 8-K disclosures</a> · <a href="https://map.ransomware.live/">attack map</a></p>
   </section>
 
@@ -384,6 +385,13 @@ function ransom() {
   const gl = (l, u) => l && l.length ? l.map(g => `<div class="gl">${esc(g.name)}<span>${fmt(g.count)} ${esc(g.unit || u || '')}</span></div>`).join('') : '<div class="empty">Live data on the dashboard.</div>';
   const H = (id, t) => document.getElementById(id).textContent = t;
   if (!r) { ['rw-ch', 'rw-gch', 'rw-gw'].forEach(id => document.getElementById(id).innerHTML = '<div class="empty">Live data on the dashboard.</div>'); return; }
+  const t3 = all.trend30, cmp = document.getElementById('rw-cmp');
+  cmp.hidden = !(t3 && t3.ch && t3.eu);
+  if (!cmp.hidden) {
+    const tr = (n, x) => { const d = x.prev ? Math.round((x.now - x.prev) / x.prev * 100) : null, ar = x.now > x.prev ? '▲' : x.now < x.prev ? '▼' : '=';
+      return `<div class="gl">${n}<span>${fmt(x.prev)} → <b style="color:var(--text)">${fmt(x.now)}</b> ${ar}${d ? ` ${d > 0 ? '+' : ''}${d} %` : ''}</span></div>`; };
+    document.getElementById('rw-cmp-b').innerHTML = `<div class="empty" style="padding:0 0 6px">Victims claimed: previous 30 days → last 30 days</div>` + tr('Switzerland', t3.ch) + tr(`Rest of Europe (${fmt(t3.eu.countries)} countries)`, t3.eu);
+  }
   H('rw-h1', SC_NAME[scope] + ' · victims');
   document.getElementById('rw-ch').innerHTML = r.total != null ? `<div class="big">${fmt(r.total)}</div><div class="empty" style="padding:6px 0 0">${esc(r.total_label)}${r.rank ? `<br><b style="color:var(--text)">${esc(r.rank)}</b>` : ''}</div>` : '<div class="empty">Live data on the dashboard.</div>';
   H('rw-h2', scope === 'world' || scope === 'ch' ? 'Most active groups' : 'Leading groups in ' + SC_NAME[scope]);
