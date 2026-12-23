@@ -144,13 +144,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #mind button[hidden]{display:none}.tmap.cant{max-height:520px}.tmap.cant .cn{stroke:#0a0d12;stroke-width:1.2;cursor:pointer}.tmap.cant .cn:hover{stroke:#e6edf3}.tmap.cant text{font-size:13px}
 .tmap{width:100%;height:auto;display:block}
 .tmap .wc{fill:#1d2633;stroke:#0a0d12;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}.tmap .wc:hover{stroke:#e6edf3;stroke-width:1.4}
-.tmap .wc.ch{stroke:#e3b341;stroke-width:2.2}
+.tmap .wc.home{stroke:#e3b341;stroke-width:2.2}
 .tmap text{fill:#e6edf3;font:600 var(--fs,9px) Inter,sans-serif;paint-order:stroke;stroke:#0a0d12;stroke-width:.3em;pointer-events:none}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}.mleg i{display:inline-block;width:46px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(248,81,73,.2),rgba(248,81,73,.95));margin-right:6px;vertical-align:0}
 .mleg .chl{display:inline-block;width:10px;height:10px;border:2px solid #e3b341;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .tl{counter-reset:n}.tl a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}.tl a:first-child{border-top:0}
-.tl a:before{counter-increment:n;content:counter(n);font:600 12px var(--mono);color:var(--faint);width:18px}.tl a span:first-of-type{flex:1}.tl a:hover{color:var(--red)}.tl .v{font:12px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
-.tl a.ch{color:var(--amber)}
+.tl a:before{content:counter(n);font:600 12px var(--mono);color:var(--faint);width:18px}.tl a span:first-of-type{flex:1}.tl a:hover{color:var(--red)}.tl .v{font:12px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.tl a.home{color:var(--amber)}
 @media (max-width:860px){.mapc{grid-template-columns:minmax(0,1fr)}}
 .topb{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:linear-gradient(90deg,rgba(47,129,247,.14),rgba(124,58,237,.14));border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:26px 0 0}
 .topb .fire{font-size:30px}.topb b{display:block;font-size:17px}.topb span{color:var(--muted);font-size:13.5px}.topb .bs{display:flex;gap:8px;flex-wrap:wrap}
@@ -203,7 +203,7 @@ html,body{overflow-x:clip}
   <section class="sec" id="map">
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><span class="live" id="map-l">Switzerland</span></div>
     <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
-      <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span><span class="chl"></span>Switzerland</span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
+      <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
   </section>
 
@@ -407,6 +407,11 @@ function ransom() {
   }
 }
 
+/* Pays du visiteur (Cloudflare, /cdn-cgi/trace) : surligné en jaune sur les cartes. Inconnu = aucun pays surligné. Rien n'est conservé. */
+let HOME = '';
+const homeReady = fetch('/cdn-cgi/trace', {cache: 'no-store'}).then(r => r.ok ? r.text() : '')
+  .then(t => { const c = (/^loc=([A-Z]{2})$/m.exec(t) || [])[1]; if (c && c !== 'XX') HOME = c; }).catch(() => {});
+homeReady.then(() => { if (HOME) tmap(); });
 let MAP = null;
 fetch('world.json').then(r => r.json()).then(j => { MAP = j; tmap(); }).catch(() => {});
 const RN = (() => { try { return new Intl.DisplayNames(['en'], {type: 'region'}); } catch (e) { return null; } })();
@@ -429,7 +434,7 @@ function chmap(el) {
     if (!n[k]) return; const b = pa.getBBox(); if (b.width < 28 && n[k] < max / 3) return;
     el.querySelector('.lbl').insertAdjacentHTML('beforeend', `<text x="${(b.x + b.width / 2).toFixed(0)}" y="${(b.y + b.height / 2 + 5).toFixed(0)}" text-anchor="middle">${k} · ${n[k]}</text>`); });
   document.getElementById('tl-h').textContent = 'Cantons · last 30 days';
-  document.getElementById('tlist').innerHTML = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `<a href="https://swissthreatwatch.ch/#cantons"><span>${esc(CANT[k] || k)}</span><span class="v">${v} stor${v > 1 ? 'ies' : 'y'}</span></a>`).join('') || '<div class="empty">No canton named in this period.</div>';
+  document.getElementById('tlist').innerHTML = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v], i) => `<a style="counter-set:n ${i + 1}" href="https://swissthreatwatch.ch/#cantons"><span>${esc(CANT[k] || k)}</span><span class="v">${v} stor${v > 1 ? 'ies' : 'y'}</span></a>`).join('') || '<div class="empty">No canton named in this period.</div>';
 }
 document.querySelectorAll('#mind button').forEach(b => b.onclick = () => { MIND = b.dataset.v; document.querySelectorAll('#mind button').forEach(x => x.classList.toggle('on', x === b)); tmap(); });
 function tmap() {
@@ -453,19 +458,20 @@ function tmap() {
   const [a, b] = (BOX[scope] || [[55, 0], [42.5, 19]]).map(x => P(...x));
   const vb = [a[0], a[1], b[0] - a[0], b[1] - a[1]];
   const tip = cc => { const e = em[cc] || {}; return `${cname(cc)} · ${e.rw || 0} ransomware victims (30 d) · ${e.inc || 0} incident reports (14 d)${am[cc] ? ` · ${am[cc]} AI attacks` : ''}${e.web != null ? ` · ${e.web.toFixed(2)} % of web attacks` : ''}`; };
-  const paths = Object.entries(M.countries).map(([cc, d]) => {
+  const lh = document.getElementById('mleg-h'); lh.hidden = !(HOME && M.countries[HOME] && inScope(HOME)); lh.querySelector('em').textContent = HOME ? 'Your country: ' + cname(HOME) : '';
+  const paths = Object.entries(M.countries).sort((x, y) => (x[0] === HOME) - (y[0] === HOME)).map(([cc, d]) => {
     const v = inScope(cc) ? sc[cc] || 0 : 0;
     const f = v ? `fill:rgba(248,81,73,${(.22 + .73 * Math.sqrt(v / max)).toFixed(2)})` : '';
-    return `<path class="wc${cc === 'CH' ? ' ch' : ''}" data-cc="${cc}" d="${d}"${f ? ` style="${f}"` : ''}><title>${esc(tip(cc))}</title></path>`; }).join('');
+    return `<path class="wc${cc === HOME ? ' home' : ''}" data-cc="${cc}" d="${d}"${f ? ` style="${f}"` : ''}><title>${esc(tip(cc))}</title></path>`; }).join('');
   const fs = vb[2] / (scope === 'world' ? 70 : 48), placed = [];
-  const lab = [...vis.slice(0, scope === 'world' ? 7 : 9), ...(vis.includes('CH') && scope === 'eu' ? ['CH'] : [])].filter((cc, i, l) => l.indexOf(cc) === i && M.labels[cc])
-    .filter(cc => { const [x, y] = M.labels[cc]; if ((cc !== 'CH' || scope === 'world') && placed.some(([u, w]) => Math.abs(u - x) < fs * 3.2 && Math.abs(w - y) < fs * 1.3)) return false; placed.push([x, y]); return true; })
+  const lab = [...vis.slice(0, scope === 'world' ? 7 : 9), ...(vis.includes(HOME) ? [HOME] : [])].filter((cc, i, l) => l.indexOf(cc) === i && M.labels[cc])
+    .filter(cc => { const [x, y] = M.labels[cc]; if (cc !== HOME && placed.some(([u, w]) => Math.abs(u - x) < fs * 3.2 && Math.abs(w - y) < fs * 1.3)) return false; placed.push([x, y]); return true; })
     .map(cc => { const [x, y] = M.labels[cc]; return `<text x="${x}" y="${y}" text-anchor="middle" style="--fs:${fs.toFixed(1)}px">${cc}</text>`; }).join('');
   el.innerHTML = `<svg class="tmap" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Threat map"><g>${paths}</g><g>${lab}</g></svg>`;
   el.querySelectorAll('.wc').forEach(p => p.onclick = () => { location.href = 'https://exploitwatch.net/?c=' + p.dataset.cc; });
   document.getElementById('tl-h').textContent = scope === 'ch' ? 'Switzerland & neighbours' : `Most targeted · ${SC_NAME[scope]}`;
-  const top = vis.slice(0, 6); if (scope === 'eu' && !top.includes('CH') && sc.CH) top.push('CH');
-  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === 'CH' ? 'ch' : ''}" href="https://exploitwatch.net/?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc. · ${am[cc] || 0} AI</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
+  const top = vis.slice(0, 6); if (vis.includes(HOME) && !top.includes(HOME)) top.push(HOME);
+  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === HOME ? 'home' : ''}" style="counter-set:n ${vis.indexOf(cc) + 1}" href="https://exploitwatch.net/?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc. · ${am[cc] || 0} AI</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
 }
 function setScope(v) {
   scope = v;
