@@ -185,7 +185,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg>
     <div><strong>The Threat Watch</strong><span>Cyber &amp; AI threat intelligence</span></div></a>
-  <nav><a href="#dashboards" class="dsh">Dashboards</a><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
+  <nav><a href="#dashboards" class="dsh">Dashboards</a><a href="country.html" class="dsh">Your country</a><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#watches">The watches</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
   <a class="cs" href="child-online-safety/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.1 7.9-7.5 9.6-4.4-1.7-7.5-5-7.5-9.600V5.800z"/></svg>Child Safety</a>
   <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>ExploitWatch</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>AI</b><span>…</span></a><a id="src-ch" href="https://swissthreatwatch.ch/"><i></i><b>Swiss</b><span>…</span></a></div>
 </div></header>
@@ -489,7 +489,7 @@ function youBar() {
   const em = D.ew.map || {}, am = (D.ai && D.ai.map) || {}, e = em[HOME] || {};
   const n = cc => { const x = em[cc] || {}, v = {rw: x.rw || 0, inc: x.inc || 0, ai: am[cc] || 0}; return MIND === 'all' ? v.rw + v.inc + v.ai : v[MIND]; };
   const me = n(HOME), rk = [...new Set([...Object.keys(em), ...Object.keys(am)])].filter(c => n(c) > me).length + 1;
-  el.innerHTML = `<span>Your country: <span class="yc">${esc(cname(HOME))}</span></span>${me ? `<span><b>#${rk}</b> worldwide</span>` : ''}<span><b>${fmt(e.rw || 0)}</b> ransomware victims · 30 days</span><span><b>${fmt(e.inc || 0)}</b> incident reports · 14 days</span><span><b>${fmt(am[HOME] || 0)}</b> AI attacks</span><a href="https://exploitwatch.net/?c=${HOME}">Open profile →</a>`;
+  el.innerHTML = `<span>Your country: <span class="yc">${esc(cname(HOME))}</span></span>${me ? `<span><b>#${rk}</b> worldwide</span>` : ''}<span><b>${fmt(e.rw || 0)}</b> ransomware victims · 30 days</span><span><b>${fmt(e.inc || 0)}</b> incident reports · 14 days</span><span><b>${fmt(am[HOME] || 0)}</b> AI attacks</span><a href="country.html?c=${HOME}">Full country page →</a>`;
   el.hidden = false;
 }
 function tmap() {
@@ -524,17 +524,17 @@ function tmap() {
     .filter(cc => { const [x, y] = M.labels[cc]; if (placed.some(([u, w]) => Math.abs(u - x) < fs * 3.2 && Math.abs(w - y) < fs * 1.3)) return false; placed.push([x, y]); return true; })
     .map(cc => { const [x, y] = M.labels[cc]; return `<text x="${x}" y="${y}" text-anchor="middle" style="--fs:${fs.toFixed(1)}px">${cc}</text>`; }).join('');
   el.innerHTML = `<svg class="tmap" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Threat map"><g>${paths}</g><g>${lab}</g></svg>`;
-  el.querySelectorAll('.wc').forEach(p => p.onclick = () => { location.href = 'https://exploitwatch.net/?c=' + p.dataset.cc; });
+  el.querySelectorAll('.wc').forEach(p => p.onclick = () => { location.href = 'country.html?c=' + p.dataset.cc; });
   document.getElementById('tl-h').textContent = scope === 'ch' ? 'Switzerland & neighbours' : `Most targeted · ${SC_NAME[scope]}`;
   const top = vis.slice(0, 6); if (vis.includes(HOME) && !top.includes(HOME)) top.push(HOME);
-  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === HOME ? 'home' : ''}" style="counter-set:n ${vis.indexOf(cc) + 1}" href="https://exploitwatch.net/?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc. · ${am[cc] || 0} AI</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
+  document.getElementById('tlist').innerHTML = top.map(cc => `<a class="${cc === HOME ? 'home' : ''}" style="counter-set:n ${vis.indexOf(cc) + 1}" href="country.html?c=${cc}" title="${esc(tip(cc))}"><span>${esc(cname(cc))}</span><span class="v">${(em[cc] || {}).rw || 0} ransom. · ${(em[cc] || {}).inc || 0} inc. · ${am[cc] || 0} AI</span></a>`).join('') || '<div class="empty">Live data on the dashboard.</div>';
 }
 /* profil d'un pays : même page que le clic sur la carte ; le pays du visiteur en premier */
 function cpick() {
   const el = document.getElementById('c-pick'); if (!el || !D.ew) return;
   const ccs = [...new Set([...Object.keys(D.ew.map || {}), ...Object.keys((D.ai && D.ai.map) || {})])].filter(c => /^[A-Z]{2}$/.test(c) && cname(c) !== c).sort((a, b) => (b === HOME) - (a === HOME) || cname(a).localeCompare(cname(b)));
   el.innerHTML = '<option value="">Choose a country…</option>' + ccs.map(c => `<option value="${c}">${esc(cname(c))}${c === HOME ? ' (your country)' : ''}</option>`).join('');
-  el.onchange = () => { if (el.value) location.href = 'https://exploitwatch.net/?c=' + el.value; };
+  el.onchange = () => { if (el.value) location.href = 'country.html?c=' + el.value; };
 }
 function setScope(v) {
   scope = v;
