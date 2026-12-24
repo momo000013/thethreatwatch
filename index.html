@@ -148,6 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tmap .wc{fill:#1d2633;stroke:#0a0d12;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}.tmap .wc:hover{stroke:#e6edf3;stroke-width:1.4}
 .tmap .wc.home{stroke:#e3b341;stroke-width:2.2}
 .tmap text{fill:#e6edf3;font:600 var(--fs,9px) Inter,sans-serif;paint-order:stroke;stroke:#0a0d12;stroke-width:.3em;pointer-events:none}
+.you{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 14px;padding:10px 16px;background:var(--panel,#11161d);border:1px solid var(--line,#212a35);border-left:3px solid var(--amber,#ffd33d);border-radius:10px;font-size:13.5px;color:var(--muted,#9aa5b1)}.you[hidden]{display:none}.you b{color:var(--text,#e6edf3);font-weight:600;font-variant-numeric:tabular-nums}.you .yc{color:var(--amber,#ffd33d);font-weight:600}.you a,.you button{margin-left:auto;background:none;border:0;padding:4px 0;font:inherit;font-weight:600;color:var(--amber,#ffd33d);cursor:pointer;text-decoration:none}.you a:hover,.you button:hover{text-decoration:underline}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}.mleg i{display:inline-block;width:46px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(248,81,73,.2),rgba(248,81,73,.95));margin-right:6px;vertical-align:0}
 .mleg .chl{display:inline-block;width:10px;height:10px;border:2px solid #e3b341;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .tl{counter-reset:n}.tl a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}.tl a:first-child{border-top:0}
@@ -216,6 +217,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 
   <section class="sec" id="map">
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><div class="scrow"><div class="seg scopes" role="group" aria-label="Region"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="na">North America</button><button data-v="la">Latin America</button><button data-v="as">Asia</button><button data-v="me">Middle East</button><button data-v="af">Africa</button><button data-v="oc">Oceania</button><button data-v="ch">Switzerland</button></div><label class="cpick">Country profile <select id="c-pick"><option value="">Choose a country…</option></select></label></div></div>
+    <div class="you" id="you" hidden></div>
     <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
       <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><p class="tlnote" id="tl-note"></p><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
@@ -481,7 +483,17 @@ function chmap(el) {
     `The map places only what names a canton: ${loc} of ${tot} Swiss ${what[tot === 1 ? 0 : 1]} (ExploitWatch, 30 days).`;
 }
 document.querySelectorAll('#mind button').forEach(b => b.onclick = () => { MIND = b.dataset.v; document.querySelectorAll('#mind button').forEach(x => x.classList.toggle('on', x === b)); tmap(); });
+/* barre « Your country » au-dessus de la carte : toujours visible, quelle que soit la région */
+function youBar() {
+  const el = document.getElementById('you'); if (!HOME || !D.ew) return;
+  const em = D.ew.map || {}, am = (D.ai && D.ai.map) || {}, e = em[HOME] || {};
+  const n = cc => { const x = em[cc] || {}, v = {rw: x.rw || 0, inc: x.inc || 0, ai: am[cc] || 0}; return MIND === 'all' ? v.rw + v.inc + v.ai : v[MIND]; };
+  const me = n(HOME), rk = [...new Set([...Object.keys(em), ...Object.keys(am)])].filter(c => n(c) > me).length + 1;
+  el.innerHTML = `<span>Your country: <span class="yc">${esc(cname(HOME))}</span></span>${me ? `<span><b>#${rk}</b> worldwide</span>` : ''}<span><b>${fmt(e.rw || 0)}</b> ransomware victims · 30 days</span><span><b>${fmt(e.inc || 0)}</b> incident reports · 14 days</span><span><b>${fmt(am[HOME] || 0)}</b> AI attacks</span><a href="https://exploitwatch.net/?c=${HOME}">Open profile →</a>`;
+  el.hidden = false;
+}
 function tmap() {
+  youBar();
   const el = document.getElementById('tmap'); if (!el || !MAP || !D.ew) return;
   const rwb = document.querySelector('#mind [data-v="rw"]'); if (rwb) rwb.hidden = scope === 'ch';
   const ch = scope === 'ch';
