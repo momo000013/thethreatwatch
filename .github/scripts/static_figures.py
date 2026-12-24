@@ -26,7 +26,7 @@ def main():
         if cells:
             page = fill(page, key, cells, cell)
     t = (ew.get("threat") or {}).get("ch") or {}
-    cells = [(a, b) for a, b in (("Swiss incident reports · 7 d", t.get("incidents_7d")), ("Ransomware claims · 7 d", t.get("ransomware"))) if b is not None]
+    cells = [(a, b) for a, b in (("New Swiss incidents · 7 d", t.get("incidents_7d")), ("Ransomware claims · 7 d", t.get("ransomware"))) if b is not None]
     if cells:
         page = fill(page, "ch", cells, cell)
     if page != old:

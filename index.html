@@ -275,7 +275,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
     <div class="site ch" data-src="https://exploitwatch.net/summary.json">
       <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12.5 9l5 8.5 3-4.5L29 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5l2.5-4.5 2.6 4.4-1.6 1.1-1-1.4-1.3 1.2z" fill="currentColor"/></svg>
         <div><h2>Swiss Threat Watch</h2><p>Switzerland only · down to canton level</p></div></div>
-      <div class="kpis"><!--kpi:ch--><div class="k"><b>40</b><span>Swiss incident reports · 7 d</span></div><div class="k"><b>12</b><span>Ransomware claims · 7 d</span></div><!--/kpi:ch--></div>
+      <div class="kpis"><!--kpi:ch--><div class="k"><b>40</b><span>New Swiss incidents · 7 d</span></div><div class="k"><b>12</b><span>Ransomware claims · 7 d</span></div><!--/kpi:ch--></div>
       <div class="go"><a class="btn main" href="https://swissthreatwatch.ch/">Explore cantons, Swiss attacks, phishing →</a><a class="btn dsb" href="https://swissthreatwatch.ch/dashboard.html">Open dashboard →</a><div class="upd"></div></div>
     </div>
   </section>
@@ -365,7 +365,7 @@ function cards() {
     const kp = card.querySelector('.kpis'), u = card.querySelector('.upd');
     if (!d) { kp.innerHTML = ''; u.textContent = ''; return; }
     if (k === 'ch') { const t = (d.threat || {}).ch || {}, g = l => (d.kpis.find(x => x.label.includes(l)) || {}).value;
-      kp.innerHTML = [[t.incidents_7d, 'Swiss incidents active · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
+      kp.innerHTML = [[t.incidents_7d, 'New Swiss incidents · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
         .filter(x => x[0] != null).map(x => `<div class="k"><b>${fmt(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
       u.textContent = 'Updated ' + ago(d.generated); return; }
     kp.innerHTML = d.kpis.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
@@ -411,7 +411,7 @@ function level() {
   const L = {high: '🔴 High', elevated: '🟠 Elevated', moderate: '🟢 Moderate', 'n/a': '⚪ Unknown'}[t.level] || t.level;
   el.className = 'lvl ' + (t.level === 'n/a' ? 'na' : t.level); el.hidden = false;
   const nv = v => v == null ? '–' : fmt(v);
-  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> incident reports · <b>${nv(t.kev_7d)}</b> flaws added to CISA KEV${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
+  el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> newly reported incidents · <b>${nv(t.kev_7d)}</b> flaws added to CISA KEV${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
 }
 function ransom() {
   const all = D.ew && D.ew.ransomware, r = all && all[scope];
