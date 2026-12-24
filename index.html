@@ -257,6 +257,12 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
     <p class="srcl">Source: <a href="https://www.ransomware.live/">Ransomware.live</a> · claims posted by the groups themselves, organisations are never named here. Go further: <a href="https://www.ransomware.live/cyberattacks">attacks in the press</a> · <a href="https://www.ransomware.live/nego">ransom negotiations</a> · <a href="https://www.ransomware.live/8k">SEC 8-K disclosures</a> · <a href="https://map.ransomware.live/">attack map</a></p>
   </section>
 
+  <section class="sec" id="breaches">
+    <div class="sec-h"><div><h2>Latest data breaches</h2><p>The five latest confirmed breaches worldwide: who was breached, how many accounts and which kinds of data. Never the data itself.</p></div></div>
+    <div class="box ew"><h3>Data breaches · ExploitWatch</h3><div id="br-list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div><div class="opn"><a class="more" href="https://exploitwatch.net/#breaches">All breaches →</a><a class="more" href="https://exploitwatch.net/#leaked">Your data leaked: what to do →</a></div></div>
+    <p class="srcl">Source: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> (CC BY 4.0). Counts are accounts loaded, not verified victims. <a href="https://exploitwatch.net/methodology.html#breaches">What we never publish</a></p>
+  </section>
+
   <section class="sites" id="watches">
     <div class="site ew" data-src="https://exploitwatch.net/summary.json">
       <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/><path d="M16 16 L27.5 9 A13.5 13.5 0 0 0 16 2.5z" fill="currentColor" opacity=".35"/><circle cx="22.5" cy="11" r="2" fill="#f85149"/></svg>
@@ -413,6 +419,11 @@ function level() {
   const nv = v => v == null ? '–' : fmt(v);
   el.innerHTML = `<span class="f">${SC_NAME[scope]} · last 7 days</span><span class="badge">${L}</span><span class="f"><b>${nv(t.incidents_7d)}</b> newly reported incidents · <b>${nv(t.kev_7d)}</b> flaws added to CISA KEV${scope === 'world' ? '' : ' (worldwide)'}${t.ransomware != null ? ` · <b>${fmt(t.ransomware)}</b> ${esc(t.ransomware_label)}` : ''}${t.level === 'n/a' ? ' · a data source is down, level not computed' : ''}</span>`;
 }
+function leaks() {
+  const l = (D.ew || {}).breaches || [];
+  document.getElementById('br-list').innerHTML = l.length ? l.map(x => `<a class="row" href="https://exploitwatch.net/#breaches"><span class="t">${esc(x.title)}<br><small style="color:var(--muted)">${esc((x.classes || []).join(', '))}${x.more ? ' +' + x.more : ''}</small></span><span class="m" style="text-align:right">${fmt(x.count)} accounts<br>${ago(x.added)}</span></a>`).join('')
+    : '<div class="empty">Live list on the dashboard.</div>';
+}
 function ransom() {
   const all = D.ew && D.ew.ransomware, r = all && all[scope];
   const gl = (l, u) => l && l.length ? l.map(g => `<div class="gl${g.home ? ' home' : ''}">${esc(g.name)}<span>${fmt(g.count)} ${esc(g.unit || u || '')}</span></div>`).join('') : '<div class="empty">Live data on the dashboard.</div>';
@@ -545,7 +556,7 @@ function setScope(v) {
 }
 /* les blocs du dessus changent de hauteur : on garde le bouton cliqué au même endroit à l'écran */
 document.querySelectorAll('.scopes button').forEach(b => b.onclick = () => { const y = b.getBoundingClientRect().top; setScope(b.dataset.v); scrollBy({top: b.getBoundingClientRect().top - y, behavior: 'instant'}); });
-Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); cards(); srcs(); tmap(); cpick(); swiss(); ticker(); });
+Promise.all([load('ew'), load('ai')]).then(([e, a]) => { D.ew = e; D.ai = a; level(); attacks(); cves(); ransom(); leaks(); cards(); srcs(); tmap(); cpick(); swiss(); ticker(); });
 </script>
 <script>
 (function(){var f=document.getElementById('nlf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
