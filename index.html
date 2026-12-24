@@ -220,7 +220,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
     <div class="sec-h"><div><h2>Threat map</h2><p>Ransomware victims, cyber incidents and AI-driven attacks per country, combined from both watches. Click a country for its profile.</p></div><div class="scrow"><div class="seg scopes" role="group" aria-label="Region"><button data-v="world" class="on">World</button><button data-v="eu">Europe</button><button data-v="na">North America</button><button data-v="la">Latin America</button><button data-v="as">Asia</button><button data-v="me">Middle East</button><button data-v="af">Africa</button><button data-v="oc">Oceania</button><button data-v="ch">Switzerland</button></div><label class="cpick">Country profile <select id="c-pick"><option value="">Choose a country…</option></select></label></div></div>
     <div class="you" id="you" hidden></div>
     <div class="box rw mapc"><div><div class="seg" id="mind" style="margin-bottom:8px;flex-wrap:wrap"><button data-v="all" class="on">All three</button><button data-v="rw">Ransomware</button><button data-v="inc">Incidents</button><button data-v="ai">AI attacks</button></div><div id="tmap"><div class="skel" style="height:220px"></div></div>
-      <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
+      <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + attacks reported (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><div class="tl" id="tlist"></div><p class="tlnote" id="tl-note"></p><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
   </section>
 
@@ -490,7 +490,7 @@ function youBar() {
   const em = D.ew.map || {}, am = (D.ai && D.ai.map) || {}, e = em[HOME] || {};
   const n = cc => { const x = em[cc] || {}, v = {rw: x.rw || 0, inc: x.inc || 0, ai: am[cc] || 0}; return MIND === 'all' ? v.rw + v.inc + v.ai : v[MIND]; };
   const me = n(HOME), rk = [...new Set([...Object.keys(em), ...Object.keys(am)])].filter(c => n(c) > me).length + 1;
-  el.innerHTML = `<span>Your country: <span class="yc">${esc(cname(HOME))}</span></span>${me ? `<span><b>#${rk}</b> worldwide</span>` : ''}<span><b>${fmt(e.rw || 0)}</b> ransomware victims · 30 days</span><span><b>${fmt(e.inc || 0)}</b> incident reports · 14 days</span><span><b>${fmt(am[HOME] || 0)}</b> AI attacks</span><a href="country.html?c=${HOME}">Full country page →</a>`;
+  el.innerHTML = `<span>Your country: <span class="yc">${esc(cname(HOME))}</span></span>${me ? `<span><b>#${rk}</b> worldwide</span>` : ''}<span><b>${fmt(e.rw || 0)}</b> ransomware victims · 30 days</span><span><b>${fmt(e.inc || 0)}</b> attacks reported · 14 days</span><span><b>${fmt(am[HOME] || 0)}</b> AI attacks</span><a href="country.html?c=${HOME}">Full country page →</a>`;
   el.hidden = false;
 }
 function tmap() {
@@ -498,7 +498,7 @@ function tmap() {
   const el = document.getElementById('tmap'); if (!el || !MAP || !D.ew) return;
   const rwb = document.querySelector('#mind [data-v="rw"]'); if (rwb) rwb.hidden = scope === 'ch';
   const ch = scope === 'ch';
-  document.getElementById('mleg-t').textContent = ch ? 'fewer → more news stories per canton · last 30 days' : 'fewer → more attacks · ransomware victims (30 d) + incident reports (14 d) + AI attacks';
+  document.getElementById('mleg-t').textContent = ch ? 'fewer → more news stories per canton · last 30 days' : 'fewer → more attacks · ransomware victims (30 d) + attacks reported (14 d) + AI attacks';
   document.querySelectorAll('.mleg > span:not(:first-child)').forEach(x => x.style.display = ch ? 'none' : '');
   const more = document.getElementById('tl-more'); if (more) { more.textContent = ch ? 'Explore the cantons →' : 'All countries →'; more.href = ch ? 'https://swissthreatwatch.ch/#cantons' : (more.dataset.h || (more.dataset.h = more.href)); }
   if (scope === 'ch') { if (MIND === 'rw') { document.querySelector('#mind [data-v="all"]').click(); return; } return chmap(el); }
@@ -514,7 +514,7 @@ function tmap() {
   const BOX = {world: [[80, -170], [-56, 190]], eu: [[71.5, -12], [34.5, 42]], as: [[56, 58], [-12, 150]], af: [[38, -20], [-36, 55]], la: [[34, -118], [-56, -34]], na: [[74, -170], [15, -50]], me: [[43, 24], [11, 65]], oc: [[-8, 110], [-48, 180]]};
   const [a, b] = (BOX[scope] || [[55, 0], [42.5, 19]]).map(x => P(...x));
   const vb = [a[0], a[1], b[0] - a[0], b[1] - a[1]];
-  const tip = cc => { const e = em[cc] || {}; return `${cname(cc)} · ${e.rw || 0} ransomware victims (30 d) · ${e.inc || 0} incident reports (14 d)${am[cc] ? ` · ${am[cc]} AI attacks` : ''}${e.web != null ? ` · ${e.web.toFixed(2)} % of web attacks` : ''}`; };
+  const tip = cc => { const e = em[cc] || {}; return `${cname(cc)} · ${e.rw || 0} ransomware victims (30 d) · ${e.inc || 0} attacks reported (14 d)${am[cc] ? ` · ${am[cc]} AI attacks` : ''}${e.web != null ? ` · ${e.web.toFixed(2)} % of web attacks` : ''}`; };
   const lh = document.getElementById('mleg-h'); lh.hidden = !(HOME && M.countries[HOME] && inScope(HOME)); lh.querySelector('em').textContent = HOME ? 'Your country: ' + cname(HOME) : '';
   const paths = Object.entries(M.countries).sort((x, y) => (x[0] === HOME) - (y[0] === HOME)).map(([cc, d]) => {
     const v = inScope(cc) ? sc[cc] || 0 : 0;
