@@ -6,4 +6,5 @@
 <url><loc>https://thethreatwatch.com/changelog.html</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
 <url><loc>https://thethreatwatch.com/child-online-safety/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://thethreatwatch.com/country.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
+<url><loc>https://thethreatwatch.com/dashboards.html</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
 </urlset>
