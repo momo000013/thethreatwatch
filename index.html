@@ -403,7 +403,7 @@ function srcs() {
   }
 }
 const SC_NAME = {ch: 'Switzerland', eu: 'Europe', world: 'World', na: 'North America', la: 'Latin America', as: 'Asia', me: 'Middle East', af: 'Africa', oc: 'Oceania'};
-const RSET = {na: new Set(['US', 'CA']), me: new Set('TR IL AE SA IR QA'.split(' ')), oc: new Set(['AU', 'NZ']), as: new Set('CN JP KR IN SG TW HK ID TH VN MY PH PK BD LK NP KZ KH MM'.split(' ')), af: new Set('ZA NG EG MA LY KE DZ TN GH CI SN CM ET TZ UG RW AO MU ZM ZW'.split(' ')), la: new Set('MX BR AR CL CO PE VE EC UY PY BO GT CR PA DO CU'.split(' '))};
+const RSET = {na: new Set(['US', 'CA']), me: new Set('TR IL AE SA IR QA'.split(' ')), oc: new Set(['AU', 'NZ']), as: new Set('CN JP KR IN SG TW HK ID TH VN MY PH PK BD LK NP KZ KH MM'.split(' ')), af: new Set('ZA NG EG MA LY KE DZ TN GH CI SN CM ET TZ UG RW AO MU ZM ZW NA'.split(' ')), la: new Set('MX BR AR CL CO PE VE EC UY PY BO GT CR PA DO CU'.split(' '))};
 function level() {
   const t = D.ew && D.ew.threat && D.ew.threat[scope], el = document.getElementById('lvl'), x = document.getElementById('lvlx');
   if (!t) { el.hidden = true; x.hidden = true; return; }
