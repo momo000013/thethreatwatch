@@ -354,7 +354,10 @@ function ticker() {
   (((a.cves || {}).dangerous) || []).slice(0, 3).forEach(x => it.push({k: 'ai', l: 'AI CVE', t: `${x.cve} · ${x.what || ''}`, u: 'https://aithreatwatch.net/?cve=' + encodeURIComponent(x.cve)}));
   const el = document.getElementById('tk-move'); if (!it.length) { document.getElementById('ticker').hidden = true; return; }
   const seen = new Set();   // une affaire suisse figure aussi dans Monde et Europe : une seule fois dans le bandeau
-  const h = it.filter(i => !seen.has(i.u + i.t) && seen.add(i.u + i.t)).map(i => `<a href="${esc(i.u)}"><span class="tb t-${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
+  // même attaque chez ExploitWatch et AI Threat Watch, dans deux langues : même chiffre marquant (860.000 / 860 000), une seule fois
+  const figs = t => (String(t).replace(/(\d)[.,'’\s](?=\d{3}(?!\d))/g, '$1').match(/\d{4,}/g) || []).filter(n => n < 1900 || n > 2100);
+  const known = new Set(it.filter(i => ['ATTACK', 'EUROPE', 'SWITZERLAND'].includes(i.l)).flatMap(i => figs(i.t)));
+  const h = it.filter(i => !(i.l === 'AI ATTACK' && figs(i.t).some(n => known.has(n)))).filter(i => !seen.has(i.u + i.t) && seen.add(i.u + i.t)).map(i => `<a href="${esc(i.u)}"><span class="tb t-${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
   el.innerHTML = h + h; el.style.setProperty('--tk-dur', `${Math.max(40, it.length * 7)}s`);
 }
 (() => { const b = document.getElementById('totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
