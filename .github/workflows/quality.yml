@@ -1,0 +1,29 @@
+name: Quality check
+# À chaque modification et chaque jour : erreur JavaScript, page trop large sur téléphone, lien cassé. Une erreur ouvre une issue GitHub.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pip install -q playwright || echo "::warning::playwright missing"
+          rc=0; python3 tools/quality.py . --report /tmp/quality.md || rc=$?
+          cat /tmp/quality.md >> "$GITHUB_STEP_SUMMARY"
+          open=$(gh issue list --state open --search "Quality check in:title" --json number --jq '.[0].number // empty')
+          if [ $rc -ne 0 ]; then
+            [ -n "$open" ] && gh issue edit "$open" --body-file /tmp/quality.md || gh issue create --title "Quality check" --body-file /tmp/quality.md
+          elif [ -n "$open" ]; then gh issue close "$open" --comment "All right again."; fi
+          exit $rc
