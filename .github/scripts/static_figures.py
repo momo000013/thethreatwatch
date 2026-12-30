@@ -23,6 +23,10 @@ def main():
     ew, ai = get("https://exploitwatch.net/summary.json"), get("https://aithreatwatch.net/summary.json")
     for key, d in (("ew", ew), ("ai", ai)):
         cells = [(x["label"], x["value"]) for x in d.get("kpis", []) if x.get("value") is not None][:4]
+        if key == "ew":   # world figures only, as in cards() of index.html
+            cells = cells[:1] + [(a, b) for a, b in (("Cyber attacks reported · 30 d", ((d.get("dash") or {}).get("world") or {}).get("total")),
+                                                     ("Ransomware claims · 30 d", ((d.get("ransomware") or {}).get("world") or {}).get("total")),
+                                                     ("Countries hit by ransomware · 30 d", sum(1 for x in (d.get("map") or {}).values() if x.get("rw")))) if b]
         if cells:
             page = fill(page, key, cells, cell)
     t = (ew.get("threat") or {}).get("ch") or {}

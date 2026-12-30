@@ -25,3 +25,5 @@ section>.seg,section>.tabs{display:flex;width:fit-content;max-width:100%;margin-
 /* dashboards: title above its sentence, sources line under the charts */
 body:not(.tv) .head:has(>h1){flex-direction:column;align-items:center;gap:6px}
 .head h1+p{margin:0}.wrap>.src{margin-left:auto;margin-right:auto}
+/* site cards: logo and name together, in the middle of the card */
+.sites .sh{justify-content:center}.sites .sh h2,.sites .sh p{text-align:left}
