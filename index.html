@@ -480,7 +480,7 @@ const CANT = {ZH:'Zurich',BE:'Bern',LU:'Lucerne',UR:'Uri',SZ:'Schwyz',OW:'Obwald
 function chmap(el) {
   if (!SWL) { SWL = true; Promise.all([fetch('cantons.json').then(r => r.json()), fetch('https://exploitwatch.net/swiss.json', {cache: 'no-cache'}).then(r => r.json())]).then(([m, s]) => { CM = m; SW = s; tmap(); }).catch(() => { SWL = false; }); }
   if (!CM || !SW) { el.innerHTML = '<div class="empty">Map loading…</div>'; return; }
-  const n = {}, since = Date.now() - 30 * 864e5; let tot = 0, loc = 0;
+  const n = {}, since = (Date.parse(SW.generated) || Date.now()) - 30 * 864e5; let tot = 0, loc = 0;
   SW.stories.filter(c => new Date(c.first) > since && (MIND === 'inc' ? c.category === 'incident' : MIND === 'ai' ? c.ai : true)).forEach(c => {
     const set = new Set((c.places || []).map(p => ((SW.place_index || {})[p] || [])[2]).filter(Boolean)); if (c.valais) set.add('VS');
     tot++; if (set.size) loc++;

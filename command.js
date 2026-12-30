@@ -32,7 +32,8 @@ function level() {
     ${d === null ? '' : `<p class="note">${fmt(t.trend.new_7d)} new incident reports in 7 days, ${d > 0 ? '▲ ' + fmt(d) + ' more' : d < 0 ? '▼ ' + fmt(-d) + ' fewer' : 'the same number'} than the 7 days before.</p>`}`);
 }
 function news() {
-  const from = SINCE || Date.now() - 864e5, n = (d, rows, f = () => true, whole) => d && rows ? rows.filter(r => f(r) && (whole ? ms(d, r[0]) >= Math.floor(from / 864e5) * 864e5 : ms(d, r[0]) > from)).length : null;
+  const from = SINCE || (Date.parse((S.ew || {}).generated) || Date.now()) - 864e5,   /* première visite : 24 h avant l'heure des données */
+     n = (d, rows, f = () => true, whole) => d && rows ? rows.filter(r => f(r) && (whole ? ms(d, r[0]) >= Math.floor(from / 864e5) * 864e5 : ms(d, r[0]) > from)).length : null;
   const c = [[n(S.dash, (S.dash || {}).inc), 'attacks reported', EW + '#incidents'], [n(S.dash, (S.dash || {}).kev, undefined, true), 'exploited flaws', EW + '#exploited'],
     [n(S.dash, (S.dash || {}).rw), 'ransomware claims', EW + '#ransomware'], [n(S.aid, (S.aid || {}).ai, r => r[2] === 'attack'), 'AI-driven attacks', AI + '#news']];
   put('b-new', `<p class="note">${SINCE ? `Your last visit: ${new Date(SINCE).toLocaleString('en-GB', {day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'})}.` : 'First visit on this browser: the last 24 hours are shown.'}</p>
