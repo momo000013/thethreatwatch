@@ -180,7 +180,7 @@ html,body{overflow-x:clip}
 nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:flex;flex-direction:column;color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}.dc:hover{border-color:var(--acc);box-shadow:0 10px 40px -18px var(--acc);text-decoration:none}
 .dv b{display:block;font-size:34px;line-height:1.15;letter-spacing:-.02em}.dv span{color:var(--muted);font-size:14px}.ds{height:58px;margin:10px 0 4px}.ds svg{width:100%;height:100%;display:block}.dc p{margin:6px 0 14px;color:var(--muted);font-size:14px}.dc .btn{margin-top:auto;align-self:flex-start}
 </style>
-</head>
+<link rel="stylesheet" href="/center.css?v=b8864982b3"></head>
 <body>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
 <header class="top"><div class="wrap">
@@ -267,15 +267,15 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
   <section class="sites" id="watches">
     <div class="site ew" data-src="https://exploitwatch.net/summary.json">
       <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/><path d="M16 16 L27.5 9 A13.5 13.5 0 0 0 16 2.5z" fill="currentColor" opacity=".35"/><circle cx="22.5" cy="11" r="2" fill="#f85149"/></svg>
-        <div><h2>ExploitWatch</h2><p>Cyber threats · World, Europe &amp; Switzerland</p></div></div>
-      <div class="kpis"><!--kpi:ew--><div class="k"><b>64</b><span>Exploited flaws · 30 d</span></div><div class="k"><b>49</b><span>Ransomware claims · Switzerland · 30 d</span></div><div class="k"><b>64</b><span>Swiss cyber incidents · 30 d</span></div><div class="k"><b>#19</b><span>Switzerland · web-attack rank</span></div><!--/kpi:ew--></div>
+        <div><h2>ExploitWatch</h2><p>Cyber threats · World &amp; Europe</p></div></div>
+      <div class="kpis"><!--kpi:ew--><div class="k"><b>72</b><span>Exploited flaws · 30 d</span></div><div class="k"><b>1,365</b><span>Cyber attacks reported · 30 d</span></div><div class="k"><b>1,616</b><span>Ransomware claims · 30 d</span></div><div class="k"><b>70</b><span>Countries hit by ransomware · 30 d</span></div><!--/kpi:ew--></div>
       
       <div class="go"><a class="btn main" href="https://exploitwatch.net/">Explore exploited CVEs, ransomware, live attack map →</a><a class="btn dsb" href="https://exploitwatch.net/dashboard.html">Open dashboard →</a><div class="upd"></div></div>
     </div>
     <div class="site ai" data-src="https://aithreatwatch.net/summary.json">
       <div class="sh"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 9V5M19 9V5M13 27v-4M19 27v-4M9 13H5M9 19H5M27 13h-4M27 19h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="#f85149"/></svg>
         <div><h2>AI Threat Watch</h2><p>AI × cybersecurity · worldwide</p></div></div>
-      <div class="kpis"><!--kpi:ai--><div class="k"><b>197</b><span>New flaws in AI tools · 30 d</span></div><div class="k"><b>7</b><span>AI flaws exploited in the wild</span></div><div class="k"><b>141</b><span>AI security stories · 7 d</span></div><div class="k"><b>85</b><span>Documented AI attack cases</span></div><!--/kpi:ai--></div>
+      <div class="kpis"><!--kpi:ai--><div class="k"><b>197</b><span>New flaws in AI tools · 30 d</span></div><div class="k"><b>7</b><span>AI flaws exploited in the wild</span></div><div class="k"><b>145</b><span>AI security stories · 7 d</span></div><div class="k"><b>85</b><span>Documented AI attack cases</span></div><!--/kpi:ai--></div>
       
       <div class="go"><a class="btn main" href="https://aithreatwatch.net/">Explore AI flaws, prompt injection, deepfakes →</a><a class="btn dsb" href="https://aithreatwatch.net/dashboard.html">Open dashboard →</a><div class="upd"></div></div>
     </div>
@@ -378,7 +378,10 @@ function cards() {
       kp.innerHTML = [[t.incidents_7d, 'New Swiss incidents · 7 d'], [t.ransomware, 'Ransomware claims · 7 d'], [g('Ransomware claims · Switzerland'), 'Ransomware claims · 30 d'], [g('web-attack rank'), 'Web-attack rank']]
         .filter(x => x[0] != null).map(x => `<div class="k"><b>${fmt(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
       u.textContent = 'Updated ' + ago(d.generated); return; }
-    kp.innerHTML = d.kpis.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
+    /* ExploitWatch: world figures only, the Swiss ones are on the Swiss Threat Watch card */
+    const w = k === 'ew' ? [['Exploited flaws · 30 d', (d.kpis.find(x => x.label.startsWith('Exploited flaws')) || {}).value], ['Cyber attacks reported · 30 d', ((d.dash || {}).world || {}).total],
+      ['Ransomware claims · 30 d', ((d.ransomware || {}).world || {}).total], ['Countries hit by ransomware · 30 d', d.map ? Object.values(d.map).filter(x => x.rw).length : null]].map(([label, value]) => ({label, value})) : d.kpis;
+    kp.innerHTML = w.filter(x => x.value !== null && x.value !== undefined).slice(0, 4).map(x => `<div class="k"><b>${fmt(x.value)}</b><span>${esc(x.label)}</span></div>`).join('');
     u.textContent = 'Updated ' + ago(d.generated);
   });
 }
