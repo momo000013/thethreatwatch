@@ -1,5 +1,4 @@
 """Écrit les derniers chiffres dans index.html : visibles sans JavaScript (le script de la page les remplace ensuite)."""
-import datetime as dt
 import html
 import json
 import re
