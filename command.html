@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://exploitwatch.net https://aithreatwatch.net; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Center: threat level, alerts and your products on one page | The Threat Watch</title>
+<meta name="description" content="Threat level, active alerts, exploited flaws, ransomware, AI threats, your country and your products on one page. Free, no account.">
+<link rel="canonical" href="https://thethreatwatch.com/command.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Threat Watch"><meta property="og:title" content="Command Center"><meta property="og:description" content="The essentials of the three watches on one page. No account."><meta property="og:url" content="https://thethreatwatch.com/command.html"><meta property="og:image" content="https://thethreatwatch.com/og.png?v=20261223">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2358a6ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23a78bfa' stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='2.2' fill='%23f85149'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="dash.css?v=202612251900">
+<style>
+.head{display:block;text-align:center;margin:18px 0 16px}.head p{margin-top:6px}
+.set{display:flex;justify-content:center;margin:0 0 14px}.set details{max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}.set summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px}
+#cc-blocks{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 0 12px}#cc-blocks label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px}
+.p[hidden]{display:none}.p h2{font-size:16px;margin-bottom:10px}.body{display:block}.empty{padding:18px 0}
+.lvl{font-size:34px;font-weight:700;color:var(--c);letter-spacing:-.02em;line-height:1.2}.body ul{margin:8px 0;padding-left:18px;font-size:14px;color:var(--muted)}.note{color:var(--muted);font-size:13px;margin:8px 0}
+.it{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.it:first-child{border-top:0}.it>div{flex:1}.it a{color:var(--text);text-decoration:none;overflow-wrap:anywhere;font-weight:500}.it a:hover{color:var(--acc);text-decoration:underline}
+.it small{display:block;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}.it em{font-style:normal;color:var(--red)}.it time{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.cv{flex:0 0 40px;text-align:center;border-radius:6px;font-size:13px;padding:2px 0;background:var(--panel2)}.cv.c{color:#ff8a80}.cv.h{color:#f0b72f}.dot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--muted)}.dot.high{background:var(--red)}.dot.medium{background:var(--amber)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.four>*{background:var(--panel2);border-radius:10px;padding:12px 8px;text-align:center;color:inherit;text-decoration:none}.four a:hover{outline:1px solid var(--acc)}.four b{display:block;font-size:24px;line-height:1.2}.four span{color:var(--muted);font-size:12.5px}
+.gr{display:grid;grid-template-columns:minmax(0,38%) 1fr auto 44px;gap:10px;align-items:center;min-height:34px;color:inherit;text-decoration:none;font-size:14px}.gr:hover span{color:var(--acc)}.gr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr i{height:10px;border-radius:0 4px 4px 0;background:var(--amber)}.gr small{color:var(--muted);text-align:right}
+.lk{display:inline-block;margin-top:10px;color:var(--acc);font-size:14px;font-weight:600}.p select,#cc-add input,#cc-add button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:0 12px;font:inherit;font-size:16px;max-width:100%}.p select{margin-bottom:10px;width:100%}
+#cc-add{display:flex;gap:8px;margin-bottom:8px}#cc-add input{flex:1}#cc-add button{font-weight:600;font-size:14px}#cc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#cc-chips button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-size:13px}
+@media(max-width:600px){.four{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="./" title="Back to The Threat Watch"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg><span>The Threat Watch</span></a><nav aria-label="Main menu"><a href="./">Home</a><a href="command.html" aria-current="page">Command Center</a><a href="dashboards.html">Dashboards</a><a href="./#map">Map</a><a href="./#attacks">Attacks</a></nav>
+<div class="act"><span id="upd">Loading…</span><button type="button" id="tv">Full screen</button></div></header>
+<main class="wrap">
+<div class="head"><h1>Command Center</h1><p>What matters now, on one page: threats, your country, your products. No account, your choices stay in this browser.</p></div>
+<div class="set"><details><summary>Choose the blocks</summary><div id="cc-blocks"></div></details></div>
+<div class="grid">
+<section class="p " id="b-level"><h2>Global threat level</h2><div class="body"><p class="empty">Loading…</p></div><a class="lk" href="https://exploitwatch.net/methodology.html" target="_blank" rel="noopener">How it is calculated →</a></section>
+<section class="p w8" id="b-new"><h2>New since your last visit</h2><div class="body"><p class="empty">Loading…</p></div></section>
+<section class="p w6" id="b-alerts"><h2>Active alerts</h2><div class="body"><p class="empty">Loading…</p></div><a class="lk" href="https://exploitwatch.net/#alerts" target="_blank" rel="noopener">All alerts →</a></section>
+<section class="p w6" id="b-stack"><h2>My products</h2><form id="cc-add"><input id="cc-prod" type="text" maxlength="200" placeholder="Vendor or product" aria-label="Vendor or product to follow"><button>Add</button></form><div id="cc-chips"></div><div class="body"><p class="empty">Loading…</p></div></section>
+<section class="p " id="b-cve"><h2>Latest exploited flaws</h2><div class="body"><p class="empty">Loading…</p></div><a class="lk" href="https://exploitwatch.net/patch-first.html" target="_blank" rel="noopener">Patch first →</a></section>
+<section class="p " id="b-rw"><h2>Active ransomware · 30 days</h2><div class="body"><p class="empty">Loading…</p></div><a class="lk" href="https://exploitwatch.net/group/compare.html" target="_blank" rel="noopener">Compare two groups →</a></section>
+<section class="p " id="b-ai"><h2>AI threats</h2><div class="body"><p class="empty">Loading…</p></div><a class="lk" href="https://aithreatwatch.net/#news" target="_blank" rel="noopener">All AI stories →</a></section>
+<section class="p w12" id="b-country"><h2>My country</h2><select id="cc-country" aria-label="Your country"><option value="">Choose a country…</option></select><div class="body"><p class="empty">Loading…</p></div></section>
+</div>
+<noscript><p>This page needs JavaScript. The same information is on <a href="https://exploitwatch.net/">ExploitWatch</a>.</p></noscript>
+<p class="src">Sources: press, <a href="https://www.ransomware.live/">Ransomware.live</a>, <a href="https://radar.cloudflare.com/">Cloudflare Radar</a> (CC BY-NC 4.0), <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>, collected by <a href="https://exploitwatch.net/">ExploitWatch</a> and <a href="https://aithreatwatch.net/">AI Threat Watch</a>. Ransomware claims are the gangs’ own statements, not confirmed facts; victims from leak sites are never named. A story can name several countries. Collection and sorting are automatic: an item can be missing or misplaced. <a href="https://exploitwatch.net/methodology.html">How we count</a>. The page refreshes every five minutes; the data is collected every hour.</p>
+<footer><a href="./">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="privacy.html">Privacy &amp; disclaimer</a></footer>
+</main>
+<script src="command.js?v=202612301500"></script>
+<script src="xmas.js?v=202612300950" defer></script><div data-social="ttw" style="text-align:center;padding:22px 16px 26px;font-size:14px;line-height:1.9;opacity:.85">The Threat Watch: <a href="https://x.com/TheThreatWatch" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/147140078/" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://mastodon.social/@thethreatwatch" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">Mastodon</a> · <a href="https://bsky.app/profile/thethreatwatch.bsky.social" style="color:inherit;text-decoration:underline;white-space:nowrap" target="_blank" rel="noopener me">Bluesky</a></div>
+<script src="/totop.js" defer></script></body>
+</html>
