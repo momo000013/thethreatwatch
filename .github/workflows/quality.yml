@@ -21,6 +21,7 @@ jobs:
         run: |
           pip install -q playwright || echo "::warning::playwright missing"
           rc=0; python3 tools/quality.py . --report /tmp/quality.md || rc=$?
+          { echo; python3 tools/shared.py || echo "::warning::shared tools differ between repositories" >&2; } >> /tmp/quality.md
           cat /tmp/quality.md >> "$GITHUB_STEP_SUMMARY"
           open=$(gh issue list --state open --search "Quality check in:title" --json number --jq '.[0].number // empty')
           if [ $rc -ne 0 ]; then
