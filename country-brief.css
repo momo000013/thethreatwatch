@@ -46,7 +46,8 @@ body[data-cb-uncovered]:not([data-cb-web]) #kpis,body[data-cb-uncovered] #kpis .
 
 body:not(.tv) main.wrap .head.cb-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center;text-align:left;justify-content:start}
 .cb-header h1{text-align:left;font-size:clamp(24px,3.1vw,38px)}
-.cb-header h1::after{content:" Threat Watch"}
+.cb-header h1::after{content:" Threat Watch"}[data-site=ai] .cb-header h1::after{content:" AI Threat Watch"}
+.cb-header:has(#cb-flag[hidden]) h1,.cb-header:has(#cb-flag[hidden]) #sub{grid-column:1/3}
 #cb-flag{display:block;width:clamp(52px,6vw,76px);height:auto;aspect-ratio:4/3;border-radius:5px;box-shadow:0 0 0 1px var(--line);grid-row:1/3;grid-column:1}
 #cb-flag[hidden]{display:none}
 .cb-header #sub{grid-column:2;grid-row:2;text-align:left;margin:0;font-size:14px}
