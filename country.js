@@ -2,7 +2,7 @@
    S'ajoute à dash.js sans le modifier. Si le fichier du pays manque, la liste simple de dash.js reste en place. */
 'use strict';
 (()=>{
-const EW='https://exploitwatch.net/',STEP=5,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US');
+const EW='https://exploitwatch.net/',STEP=3,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US');
 const ok=u=>/^https?:\/\//.test(u||''),day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),n=(v,w)=>`${f(v)} ${w}${v===1?'':'s'}`;
 const grid=$('#grid'),kpis=$('#kpis'),files=new Map(),open=new Set();
 let order='first',shown=STEP,view='',at=location.hash==='#attacks',redo='';
@@ -11,13 +11,13 @@ const total=()=>{const b=kpis.querySelector('.k b');return b?+b.textContent.repl
 /* un fichier par pays, gardé sous le nom de son pays : une réponse en retard ne peut pas s'afficher pour un autre */
 async function load(c){const old=files.get(c);if(old&&old.wait)return;files.set(c,{...old,wait:true});
   try{const r=await fetch(EW+'cases/'+c+'.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status+' cases/'+c);const j=await r.json();if(j.cc!==c||!Array.isArray(j.items))throw Error('cases/'+c+': unexpected content');files.set(c,j)}
-  catch(e){console.warn(e);files.set(c,old&&old.items?{...old,wait:false}:{failed:Date.now()})}
+  catch(e){console.warn(e);files.set(c,old&&old.items?{...old,wait:false,failed:Date.now()}:{failed:Date.now()})}
   if(c===cc())enhance()}
 const pick=F=>F.items.filter(x=>x.d>=F.nowd-days()).sort((a,b)=>Date.parse(b[order])-Date.parse(a[order]));
 function row(x,F){const also=x.cc.filter(c=>c!==F.cc).map(c=>F.names[c]||c),t=esc(x.title)+(x.lang&&x.lang!=='en'?` <abbr title="Title in its original language">${esc(x.lang.toUpperCase())}</abbr>`:'');
-  const meta=[`First reported ${day(x.first)}`,day(x.last)!==day(x.first)?`latest article ${day(x.last)}`:'',x.n>1?n(x.n,'article'):'',x.src>1?n(x.src,'source'):'',also.length?`also ${esc(also.slice(0,3).join(', '))}${also.length>3?' and more':''}`:''].filter(Boolean).join(' · ');
+  const meta=[`First reported ${day(x.first)}`,day(x.last)!==day(x.first)?`latest article ${day(x.last)}`:'',x.n>1?n(x.n,'article'):'',x.src>1?n(x.src,'source'):x.a[0]&&x.a[0][3]?esc(x.a[0][3]):'',also.length?`also ${esc(also.slice(0,3).join(', '))}${also.length>3?' and more':''}`:''].filter(Boolean).join(' · ');
   return`<article class="case"><div class="li n"><time datetime="${esc(x.first)}">${day(x.first)}</time>${ok(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${t}</a>`:`<b>${t}</b>`}</div><div class="cm"><p>${meta}</p>`
-    +(x.a.length>1?`<details data-id="${esc(x.id)}"${open.has(x.id)?' open':''}><summary>Updates and sources</summary><ol>${x.a.map(a=>`<li><time datetime="${esc(a[0])}">${day(a[0])}</time><span><a href="${esc(ok(a[2])?a[2]:'#')}" target="_blank" rel="noopener">${esc(a[1])}</a><small>${esc(a[3])}</small></span></li>`).join('')}</ol>${x.n>x.a.length?`<p>${x.a.length} of ${f(x.n)} articles shown, repeated titles left out.</p>`:''}</details>`:'')
+    +(x.a.length>1?`<details data-id="${esc(x.id)}"${open.has(x.id)?' open':''}><summary>Updates and sources · ${x.n>x.a.length?`${x.a.length} of ${f(x.n)}`:x.a.length} articles</summary><ol>${x.a.map(a=>`<li><time datetime="${esc(a[0])}">${day(a[0])}</time><span><a href="${esc(ok(a[2])?a[2]:'#')}" target="_blank" rel="noopener">${esc(a[1])}</a><small>${esc(a[3])}</small></span></li>`).join('')}</ol>${x.n>x.a.length?`<p>${x.a.length} of ${f(x.n)} articles shown, repeated titles left out.</p>`:''}</details>`:'')
     +`<a class="cf" href="${EW}?story=${encodeURIComponent(x.id)}" target="_blank" rel="noopener" aria-label="Case file on ExploitWatch: ${esc(x.title)}">Case file on ExploitWatch ↗</a></div></article>`}
 function list(box,F){const a=pick(F),p=box.closest('.p'),name=$('h1').textContent;
   p.querySelector('.d').textContent=`${name} · ${n(a.length,'attack')} in ${days()} days · open a case to see its updates and sources`;
@@ -30,7 +30,9 @@ function enhance(){const c=cc();if(!c||!grid.querySelector('.p'))return;
   if(grid.firstElementChild!==p)grid.prepend(p);   /* la liste d'abord, juste sous les chiffres ; les graphiques suivent */
   const k=kpis.querySelector('.k');if(k&&total()&&!k.querySelector('a')){k.classList.add('go');k.querySelector('b').innerHTML=`<a href="#attacks" aria-label="${esc(k.querySelector('b').textContent)} attacks reported: see the list">${k.querySelector('b').innerHTML}</a>`;k.insertAdjacentHTML('beforeend','<em>See the list ↓</em>')}
   if(at&&location.hash!=='#attacks')history.replaceState(history.state,'',location.pathname+location.search+'#attacks');
-  const F=files.get(c);if(total()){
+  const F=files.get(c);
+  try{window.TTWBrief&&TTWBrief.render({cc:c,days:days(),total:total(),title:$('h1').textContent,F})}catch(e){console.warn('country brief',e)}   /* le résumé ne bloque jamais la liste */
+  if(total()){
     if(F&&F.items){box.id='cases';list(box,F);
       /* chiffre et liste de deux collectes différentes (pendant une publication) : une seule relecture */
       const m=c+days()+total()+F.now;if(pick(F).length!==total()&&redo!==m&&!F.wait){redo=m;setTimeout(()=>load(c),20000)}}
@@ -46,12 +48,12 @@ function csv(){const F=files.get(cc()),q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.t
 kpis.addEventListener('click',e=>{if(e.target.closest('a[href="#attacks"]')){e.preventDefault();at=true;first=false;history.replaceState(history.state,'',location.pathname+location.search+'#attacks');go()}});
 grid.addEventListener('click',e=>{const t=e.target.closest('#cases button,#cases [data-top]');if(!t)return;const d=t.dataset;
   if('top' in d){e.preventDefault();at=false;history.replaceState(history.state,'',location.pathname+location.search);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const a=kpis.querySelector('a');if(a)a.focus({preventScroll:true});return}
-  if('csv' in d)return csv();const i=shown;if(d.order){order=d.order;shown=STEP}else shown+=20;
+  if('csv' in d)return csv();const i=shown;if(d.order){order=d.order;shown=STEP}else shown+=10;
   enhance();const s=d.order?$(`#cases [data-order=${order}]`):document.querySelectorAll('#cases .case')[i];if(s)(s.matches('button')?s:s.querySelector('a')).focus({preventScroll:true})});
 grid.addEventListener('toggle',e=>{const i=e.target.dataset&&e.target.dataset.id;if(i)e.target.open?open.add(i):open.delete(i)},true);
 new MutationObserver(enhance).observe(grid,{childList:true});
 /* mêmes données que les chiffres : relues quand une nouvelle collecte redessine la page */
 setInterval(()=>{const c=cc();if(!document.hidden&&files.get(c)&&files.get(c).items)load(c)},6e5);
-const c0=new URLSearchParams(location.search).get('c');if(/^[A-Z]{2}$/.test(c0||''))load(c0);   /* demandé tout de suite : la liste est prête en même temps que les graphiques */
+const c0=new URLSearchParams(location.search).get('c');if(window.TTWDirectory&&TTWDirectory.supported.has(c0))load(c0);   /* demandé tout de suite : la liste est prête en même temps que les graphiques */
 enhance();
 })();
