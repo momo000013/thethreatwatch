@@ -205,8 +205,8 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
   </section>
 
 
-  <a class="topb" id="top15" href="https://exploitwatch.net/top/2026.html"><span class="fire">🔥</span><div><b>Top 15 highest-priority exploited vulnerabilities of 2026</b><span>Ranked from CISA KEV, FIRST EPSS and NIST NVD · updated daily · free image for your team</span></div>
-    <div class="bs"><span class="btn bl" onclick="event.preventDefault();location.href='https://exploitwatch.net/top/2026.html'">All software →</span><span class="btn vi" onclick="event.preventDefault();location.href='https://aithreatwatch.net/top/2026.html'">AI tools →</span></div></a>
+  <a class="topb" id="top15" href="https://exploitwatch.net/top/2026.html"><span class="fire">🔥</span><div><b>Top 15 highest-priority exploited vulnerabilities of 2026</b><span>Ranked from CISA KEV, FIRST EPSS and NIST NVD · final list · free image for your team</span></div>
+    <div class="bs"><span class="btn bl" onclick="event.preventDefault();location.href=this.dataset.u||'https://exploitwatch.net/top/2026.html'">All software →</span><span class="btn vi" onclick="event.preventDefault();location.href=this.dataset.u||'https://aithreatwatch.net/top/2026.html'">AI tools →</span></div></a>
 
   <section class="sec" id="dashboards">
     <div class="sec-h"><div><h2>Dashboards</h2><p>All the figures as charts: choose a period, a region or a country. The page follows the data by itself.</p></div></div>
@@ -353,6 +353,11 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 </div></footer>
 
 <script src="country-directory.js?v=202701011100"></script>
+<script>/* Top 15 : passe seul à l'année en cours dès que sa liste compte 15 failles */
+(()=>{const y=new Date().getUTCFullYear(),t=document.getElementById('top15');if(!t||y<2027)return;const get=(h,y)=>fetch(h+'top/'+y+'.json').then(r=>r.ok?r.json():null).then(d=>d&&(d.items||[]).length>=15).catch(()=>false);
+const pick=async h=>await get(h,y)?y:y-1;const EW='https://exploitwatch.net/',AI='https://aithreatwatch.net/',b=t.querySelectorAll('.bs .btn');
+pick(EW).then(n=>{t.href=b[0].dataset.u=EW+'top/'+n+'.html';t.querySelector('b').textContent='Top 15 highest-priority exploited vulnerabilities of '+n;t.querySelector('div>span').textContent='Ranked from CISA KEV, FIRST EPSS and NIST NVD · '+(n==y?'updated daily':'final list')+' · free image for your team'});
+pick(AI).then(n=>{b[1].dataset.u=AI+'top/'+n+'.html'})})();</script>
 <script src="alerts.js?v=202701011930"></script>
 <script>
 // alertes des deux veilles réunies, une seule fois par faille et par article ; si l'une manque, on montre l'autre
