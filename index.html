@@ -353,7 +353,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 </div></footer>
 
 <script src="country-directory.js?v=202701011100"></script>
-<script src="alerts.js?v=202701011800"></script>
+<script src="alerts.js?v=202701011930"></script>
 <script>
 // alertes des deux veilles réunies, une seule fois par faille et par article ; si l'une manque, on montre l'autre
 Promise.all(['https://exploitwatch.net/alerts.json', 'https://aithreatwatch.net/alerts.json'].map(u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null))).then(rs => {
@@ -377,14 +377,14 @@ function attacks() {
     const el = document.getElementById('att-' + k), d = D[k];
     if (!d || !d.attacks) { el.innerHTML = '<div class="empty">Live list on the dashboard.</div>'; continue; }
     const list = d.attacks[scope] || [];
-    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${k === 'ew' ? (x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents') : 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}"><span class="t">${esc(x.title)}</span><span class="m">${esc(x.date.slice(5))}${x.status ? ' · ' + esc(x.status) : ''}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
+    el.innerHTML = list.length ? list.map(x => `<a class="row" href="${k === 'ew' ? (x.id ? 'https://exploitwatch.net/?story=' + encodeURIComponent(x.id) : 'https://exploitwatch.net/#incidents') : 'https://aithreatwatch.net/?q=' + encodeURIComponent(x.title) + '#news'}"><span class="t">${esc(x.title)}${x.orig ? `<br><small style="color:var(--muted)">Original title: ${esc(x.orig)}</small>` : ''}</span><span class="m">${esc(x.date.slice(5))}${x.status ? ' · ' + esc(x.status) : ''}${x.n > 1 ? ' · ' + x.n + ' sources' : ''}</span></a>`).join('')
       : `<div class="empty">No ${scope === 'ch' ? 'Swiss' : scope === 'eu' ? 'European' : scope === 'world' ? '' : SC_NAME[scope]} case reported in 14 days.</div>`;
   }
 }
 function swiss() {
   const el = document.getElementById('sw-list'); if (!el) return;
   const l = [...(((D.ew || {}).attacks || {}).ch || []), ...(((D.ai || {}).attacks || {}).ch || [])].slice(0, 3);
-  el.innerHTML = l.map(x => `<li>${esc(x.title)}</li>`).join('');
+  el.innerHTML = l.map(x => `<li>${esc(x.title)}${x.orig ? `<br><small style="color:var(--muted)">Original title: ${esc(x.orig)}</small>` : ''}</li>`).join('');
 }
 function ticker() {
   const it = [], e = D.ew || {}, a = D.ai || {};
