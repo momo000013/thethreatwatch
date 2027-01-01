@@ -23,4 +23,5 @@ def test_list_file_loads_before_the_dashboard():
 def test_hooks_still_exist_in_the_dashboard():
     d, c = read("dash.js"), read("country.js")
     assert """'Latest attacks'""" in d and '<div id="list"></div>' in d and "$('#kpis').innerHTML=kpi('Attacks reported'" in d
+    assert "grid.prepend(p)" in c and ".tv #grid>#attacks{display:none}" in read("country.css")   # liste en haut, plein écran inchangé
     assert "if(!total())" not in c and "failed" in c   # une panne garde la liste simple

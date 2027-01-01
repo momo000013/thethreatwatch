@@ -2,7 +2,7 @@
    S'ajoute à dash.js sans le modifier. Si le fichier du pays manque, la liste simple de dash.js reste en place. */
 'use strict';
 (()=>{
-const EW='https://exploitwatch.net/',STEP=10,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US');
+const EW='https://exploitwatch.net/',STEP=5,$=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US');
 const ok=u=>/^https?:\/\//.test(u||''),day=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),n=(v,w)=>`${f(v)} ${w}${v===1?'':'s'}`;
 const grid=$('#grid'),kpis=$('#kpis'),files=new Map(),open=new Set();
 let order='first',shown=STEP,view='',at=location.hash==='#attacks',redo='';
@@ -27,6 +27,7 @@ function list(box,F){const a=pick(F),p=box.closest('.p'),name=$('h1').textConten
 function enhance(){const c=cc();if(!c||!grid.querySelector('.p'))return;
   const v=c+days();if(v!==view){if(view&&!view.startsWith(c)){at=false;open.clear();order='first'}shown=STEP;view=v}
   const box=$('#list')||$('#cases');if(!box)return;const p=box.closest('.p');p.id='attacks';
+  if(grid.firstElementChild!==p)grid.prepend(p);   /* la liste d'abord, juste sous les chiffres ; les graphiques suivent */
   const k=kpis.querySelector('.k');if(k&&total()&&!k.querySelector('a')){k.classList.add('go');k.querySelector('b').innerHTML=`<a href="#attacks" aria-label="${esc(k.querySelector('b').textContent)} attacks reported: see the list">${k.querySelector('b').innerHTML}</a>`;k.insertAdjacentHTML('beforeend','<em>See the list ↓</em>')}
   if(at&&location.hash!=='#attacks')history.replaceState(history.state,'',location.pathname+location.search+'#attacks');
   const F=files.get(c);if(total()){
@@ -51,5 +52,6 @@ grid.addEventListener('toggle',e=>{const i=e.target.dataset&&e.target.dataset.id
 new MutationObserver(enhance).observe(grid,{childList:true});
 /* mêmes données que les chiffres : relues quand une nouvelle collecte redessine la page */
 setInterval(()=>{const c=cc();if(!document.hidden&&files.get(c)&&files.get(c).items)load(c)},6e5);
+const c0=new URLSearchParams(location.search).get('c');if(/^[A-Z]{2}$/.test(c0||''))load(c0);   /* demandé tout de suite : la liste est prête en même temps que les graphiques */
 enhance();
 })();
