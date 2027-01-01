@@ -187,7 +187,7 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#58a6ff" stroke-width="1.6"/><circle cx="16" cy="16" r="8" fill="none" stroke="#a78bfa" stroke-width="1.6"/><circle cx="16" cy="16" r="2.6" fill="#e6edf3"/><circle cx="23" cy="10" r="2.2" fill="#f85149"/></svg>
     <div><strong>The Threat Watch</strong><span>Cyber &amp; AI threat intelligence</span></div></a>
-  <nav><a href="dashboards.html" class="dsh">Dashboards</a><a href="#map">Map</a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
+  <nav><a href="dashboards.html" class="dsh">Dashboards</a><a href="#map">Map</a><a href="#alerts">Alerts <b class="badge" id="alert-count"></b></a><a href="#attacks">Attacks</a><a href="#cves">Vulnerabilities</a><a href="#ransomware">Ransomware</a><a href="#briefs">Weekly briefs</a><a href="#subscribe">Subscribe</a></nav>
   <a class="cs" href="child-online-safety/"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.1 7.9-7.5 9.6-4.4-1.7-7.5-5-7.5-9.600V5.800z"/></svg>Child Safety</a>
   <div class="srcs" aria-label="Data sources and last update"><a id="src-ew" href="https://exploitwatch.net/"><i></i><b>ExploitWatch</b><span>…</span></a><a id="src-ai" href="https://aithreatwatch.net/"><i></i><b>AI</b><span>…</span></a><a id="src-ch" href="https://swissthreatwatch.ch/"><i></i><b>Swiss</b><span>…</span></a></div>
 </div></header>
@@ -225,6 +225,20 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
       <div class="mleg"><span><i></i><em id="mleg-t" style="font-style:normal">fewer → more attacks · ransomware victims (30 d) + attacks reported (14 d) + AI attacks</em></span><span id="mleg-h" hidden><span class="chl"></span><em style="font-style:normal"></em></span><span>ransomware data: <a href="https://www.ransomware.live/" style="color:var(--muted)">Ransomware.live</a></span></div></div>
       <div><h3 id="tl-h">Most targeted</h3><p class="tlnote">Ransomware and AI: last 30 days · reported incidents: last 14 days</p><div class="tl" id="tlist"></div><p class="tlnote" id="tl-note"></p><a id="tl-more" class="more" href="https://exploitwatch.net/#countries">All countries →</a></div></div>
     <div class="cexp" id="explore"><div><h3>Explore threats by country</h3><p>One page per country: figures, charts, and each reported attack with its updates and sources.</p></div><label class="cpick"><span>Country</span> <select id="c-pick" autocomplete="off"><option value="">Choose a country…</option></select></label></div>
+  </section>
+
+  <style>.livedot{width:11px;height:11px;border-radius:50%;background:var(--red);display:inline-block;animation:pulse 1.8s infinite}
+.badge{background:var(--red);color:#fff;font:600 10px var(--mono);border-radius:9px;padding:1px 6px;margin-left:4px;vertical-align:1px}.badge:empty{display:none}
+#alerts .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#alerts .chips button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:4px 11px;font:12px var(--sans);cursor:pointer}#alerts .chips button.on{border-color:var(--amber);color:var(--amber)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}.al{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;min-width:0}.al>*{min-width:0;overflow-wrap:anywhere}
+.al.high{border-left-color:var(--red)}.al .lv{font:600 10px var(--mono);letter-spacing:.06em;padding:3px 7px;border-radius:5px;align-self:start;background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber)}.al.high .lv{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.al a.t{color:var(--text);font-weight:600;line-height:1.35}.al .d{font-size:12px;color:var(--muted);margin-top:3px}.al .m{font:11px var(--mono);color:var(--faint);margin-top:5px}
+#alert-more{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 14px;cursor:pointer;font:600 13px var(--sans)}#alert-more[hidden]{display:none}@media (max-width:900px){.alerts{grid-template-columns:minmax(0,1fr)}}</style>
+  <section class="sec" id="alerts">
+    <div class="sec-h"><div><h2><span class="livedot"></span> Active alerts</h2><p>Raised automatically over the last 7 days by ExploitWatch and AI Threat Watch: cyber incidents, phishing domains that imitate Swiss brands, exploited flaws, and attacks that use or target AI.</p></div></div>
+    <div class="chips" id="alert-chips"></div>
+    <div class="alerts" id="alert-list"></div>
+    <button class="more" id="alert-more" type="button" hidden>Show all</button>
   </section>
 
   <section class="sec" id="attacks">
@@ -339,6 +353,15 @@ nav a.dsh{color:var(--blue);font-weight:600}.box.sw{--acc:#2dd4bf}.dc{display:fl
 </div></footer>
 
 <script src="country-directory.js?v=202701011100"></script>
+<script src="alerts.js?v=202701011800"></script>
+<script>
+// alertes des deux veilles réunies, une seule fois par faille et par article ; si l'une manque, on montre l'autre
+Promise.all(['https://exploitwatch.net/alerts.json', 'https://aithreatwatch.net/alerts.json'].map(u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => null))).then(rs => {
+  const ok = rs.filter(r => r && Array.isArray(r.items)), seen = new Set();
+  if (!ok.length) return showAlerts(null);
+  showAlerts(ok.flatMap(r => r.items).filter(a => ![a.id, a.url].some(k => seen.has(k)) && seen.add(a.id) && seen.add(a.url)).sort((a, b) => String(b.first).localeCompare(String(a.first))), ok.map(r => r.generated).sort().pop());
+});
+</script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fmt = v => typeof v === 'number' ? v.toLocaleString('en-US') : esc(v);
