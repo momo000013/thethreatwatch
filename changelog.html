@@ -65,6 +65,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>One page per country, as on The Threat Watch: AI-driven attacks with their list, deepfakes and fraud, AI stories, neighbours, calendar, local contacts and “Follow”. Open it from “Explore AI threats by country” under the map.</span></li>
 <li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>One page per canton, as on The Threat Watch: attacks with their dated articles, neighbours, calendar, cantonal police and “Follow”. Open it from “Explore threats by canton” under the map. Ransomware and web attacks exist only for the whole country, and the page says so.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Country pages link to the AI page of the same country, and Switzerland to the pages by canton.</span></li>
+<li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Country pages: open an attack to see its dated articles and sources, one by one, as on The Threat Watch.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>Country pages: the list of attacks covers the same period as the figure, up to 90 days, and can be sorted by latest update.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>Country pages: the list of attacks is now at the top, just below the figures and before the charts.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>The country menu lists every country and territory. When our collection does not cover one, the page says so instead of showing zero.</span></li>
@@ -79,6 +80,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch · AI</span><span>The Plaud data breach is now marked as confirmed, with an English title, and is also followed on AI Threat Watch.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">AI Threat Watch</span><span>An article about the Claude data sent by mistake to Sift was counted as an attack. It is now in the news only.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch · Swiss</span><span>Links in the menu no longer stop with the top of the section hidden under the bar.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch · Swiss · Portal</span><span>Alerts and the counter “incidents in the last 24 h” now say the same thing: an alert takes the start time of its attack, and disappears when the story is no longer an attack or has been joined to another one.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch · Swiss</span><span>The follow-up articles on the Magic Pass attack are now in one single story.</span></li>
 </ul>
 
 <h2>v1.21 · ARTEX, languages and easier contact</h2>
@@ -179,6 +182,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Security posts of Anthropic, HiddenLayer and Lakera.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>“Was my data leaked?” button to ExploitWatch.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Supporters page: what the support pays for. The data stays free, without special access.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss · Portal</span><span>Addresses of the style and script files follow their content, so you never see an old version of a page.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch</span><span>Sources are read in parallel, one request at a time per site, and stories are grouped eight times faster.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch</span><span>A doubt about the stolen data no longer lowers the status of an attack that the victim confirmed.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Pages of ransomware groups named after a common word listed stories that had nothing to do with the group.</span></li>
@@ -204,6 +208,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Child online safety guides in five languages, for parents, schools and young people.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span><a href="https://thethreatwatch.com/sponsors.html">Partners and supporters</a> page.</span></li>
 <li><span class="t new">NEW</span><span class="s">All sites</span><span>An automatic quality check runs before a page is published.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch · AI · Swiss</span><span>An automatic check prevents private information from being published by mistake.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Shortcuts from the portal to the new ExploitWatch pages and to the public data.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Methodology: which regions and languages our sources cover.</span></li>
 <li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>Advice after an infostealer infection.</span></li>
@@ -232,6 +237,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>When nothing is found for a canton, country or period, the page says so and offers a wider view.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>The same menu on every page, a header aligned with the page, and an arrow to go back to the top.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss</span><span>New layout for the weekly briefs: summary, key figures, then tables. The archive pages share the same tabs.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI</span><span>Two warnings issued by two different authorities stay two stories.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss · Portal</span><span>The state of the sources moves to the right of the header, and the RSS buttons leave the top of the pages.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>“Was my data leaked?”: an easier button and clear cards.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>Tables of cantons open with three lines.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>The RSS button leaves the Swiss pages; the feed still works.</span></li>
@@ -248,6 +255,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · Swiss</span><span>“Am I affected?”: free services to check an e-mail address, a password or a company domain.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span><a href="https://thethreatwatch.com/country.html">One page per country</a>: attacks, ransomware, web attacks, AI threats, neighbours and latest articles.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · Portal</span><span>Your country stays visible whatever the region you choose, and “Neighbours” follows the visitor’s country.</span></li>
+<li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>“Dashboard” button on the cards of the three sites.</span></li>
 <li><span class="t new">NEW</span><span class="s">All sites</span><span>Season’s greetings with lights and a stop button, for the holidays only.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Urgent or corrected posts can be sent on X, Mastodon and Bluesky without waiting for the daily digest.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>About page shared by all our sites.</span></li>
@@ -256,6 +264,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>Lists limited to seven lines, then “Show more”.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>Newsletter: no box is ticked in advance.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">Swiss Threat Watch</span><span>Web attacks compared over periods of equal length.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>A published brief that contained an error was corrected on X, Mastodon and Bluesky.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>The 7-day figure counts new incidents only.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">AI Threat Watch</span><span>Police operations and arrests are no longer listed as AI attacks.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Attacks of the last 90 days read again: one attack, one story.</span></li>
@@ -280,6 +289,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Countries recognised in seven languages, and US states.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>One region bar above the map for the whole page, with a country menu.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>The same foot of page and the same links on every site.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">Swiss Threat Watch</span><span>The list of AI-driven attacks shows incidents only.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>Top bar on one line, centred on the page.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">Swiss Threat Watch</span><span>“Search” is easier to see.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">All sites</span><span>The 30, 60 and 90-day views showed almost the same figures, because only the newest stories were published. A full year is now kept.</span></li>
@@ -303,6 +313,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span><a href="https://thethreatwatch.com/child-online-safety/">Child online safety</a>: who to contact and how to act, in five languages.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>AI recognised in French, German, Italian and Spanish articles; a list of who attacks whom.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Security research: recent arXiv papers, kept out of every count.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Link to the map of submarine cables, next to Internet outages.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>National response teams of Italy, Portugal, India, Israel and other countries. Feeds that do not answer are removed.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Press of Latin America, Africa, Asia, the Middle East and Oceania.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Periods of 24 hours and 14 days, and the local time of each place.</span></li>
@@ -317,9 +328,11 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>More Swiss stories found: the searches also look for data theft in German, French and Italian, and Swiss outlets are read directly.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>When the data is more than two hours old, the site says “Data late”, so that “no incident” never hides a stopped collection.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>Safer links: an article is kept only if its link is a full address on the outlet’s own site or a known partner.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">ExploitWatch</span><span>The daily digest is never posted twice, is checked network by network, and its links are tested.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · Swiss</span><span>A place on the map flashes only when an incident begins.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch</span><span>The privacy page explains what the AI model reads and why.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">All sites</span><span>Several stories told by different outlets are now shown once, and pages no longer scroll sideways on phones.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Infostealers: names that also belong to other malware are no longer counted.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Round-ups and lists of victims never count as an attack, in four languages.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>A headline with two victims no longer mixes two attacks.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Headlines in Spanish and Portuguese about cyberattacks are no longer left out.</span></li>
@@ -340,6 +353,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>Table of the 26 cantons with the last publication, a police search, and a month-against-month comparison.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Eight themes to filter AI stories, and labels for suspected cases, AI fraud and protection.</span></li>
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Reasons for the threat level, 7-day trend and the last 24 hours. The portal search covers the sites.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Events of the MISP open-source feeds, and follow-up of threat actors named in the news.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Advice for small companies.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Swiss sources: FINMA, the data protection commissioner (FDPIC), cybercrimepolice.ch, AntiPhishing.ch, cantonal police and cantonal publications.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>GitHub advisories, and the versions that fix a flaw (OSV).</span></li>
@@ -351,6 +365,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">The Threat Watch</span><span>Canton map in the Swiss view, and a choice of figure on the map.</span></li>
 <li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>antiphishing.ch in the reporting steps.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>The headlines read by hand become tests, replayed at each change.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>The number of days before a flaw enters the CISA list is calculated correctly.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>World and Europe figures include Switzerland.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>An imitation of an Austrian or British brand is no longer counted as Swiss phishing.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>The daily post is never cut in the middle of a word and never uses an untranslated title.</span></li>
@@ -377,6 +392,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss · Portal</span><span>All rights reserved on the texts and the layout of the sites.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">Swiss Threat Watch</span><span>Ransomware claims are counted over the last 7 days, no longer by calendar week, which showed zero every Monday.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>Newsletter: “sent” is shown only once the request has really left.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">AI Threat Watch</span><span>A warning of the Dutch NCSC is no longer merged with a Swiss story.</span></li>
+<li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>Swiss incidents: court news, round-ups and cut headlines are no longer read as attacks.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">AI Threat Watch</span><span>“Exploited” is checked against the whole CISA list, not only its latest entries.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">AI Threat Watch</span><span>Flaws wrongly linked to ChatGPT or to an AI tool removed, and the real name of each product shown.</span></li>
 <li><span class="t fix">FIXED</span><span class="s">ExploitWatch</span><span>SEC 8-K statements about mergers, dividends or bonds are removed: only cyber incidents stay.</span></li>
@@ -434,6 +451,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 
 <h2>v1.5 · CyberLabX opens</h2>
 <ul>
+<li><span class="t new">NEW</span><span class="s">CyberLabX</span><span>Networking pages, a first toolbox of 175 tools and 18 generic scripts, each with its own page.</span></li>
 <li><span class="t new">NEW</span><span class="s">CyberLabX</span><span>CyberLabX opens with an “under construction” page, then with its first guides: networks, Windows, security, commands and troubleshooting.</span></li>
 <li><span class="t new">NEW</span><span class="s">CyberLabX</span><span>Security basics: event IDs, attack then detect, VPN, TLS, SIEM, single sign-on, Zero Trust and a table of ports.</span></li>
 <li><span class="t new">NEW</span><span class="s">CyberLabX</span><span>Commands for PowerShell, CMD, Cisco IOS, Linux, Exchange, PowerCLI and T-SQL, as cards.</span></li>
@@ -453,6 +471,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · Swiss</span><span>Ransomware entry points, official SEC 8-K statements and links to Ransomware.live.</span></li>
 <li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>Incidents, ransomware, phishing, exposure and warnings in one grouped menu.</span></li>
 <li><span class="t new">NEW</span><span class="s">All sites</span><span>Links between all our sites in the header and at the foot of the pages.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch · AI · Swiss</span><span>A click on the logo takes you back to the top of the home page.</span></li>
+<li><span class="t new">NEW</span><span class="s">Swiss Threat Watch</span><span>Link to the Swiss map of Ransomware.live, and warnings from the Swiss authorities in place of a general list of flaws.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Press detector: finds the original article of a confirmed attack; only the title and the link are kept.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Catch-up of the incidents of the months before the launch.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · Swiss</span><span>Search for a ransomware group or victim on Ransomware.live and RansomLook.</span></li>
@@ -461,6 +481,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>More test tools: AgentDojo, NIST Dioptra, OWASP AI Testing Guide, Guardrails AI, FuzzyAI, AI-Infra-Guard, OpenAI Guardrails, Sage, OpenGuardrails and others.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · AI · Swiss · Portal</span><span>Support link for the hosting costs at the foot of the page.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">All sites</span><span>Unconfirmed breach claims are labelled “Claimed · not confirmed” and kept out of attack lists until they are confirmed.</span></li>
+<li><span class="t chg">CHANGED</span><span class="s">Swiss Threat Watch</span><span>The live band shows Switzerland first, then exploited flaws and AI attacks.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss</span><span>The menu is grouped in drop-down lists.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">The Threat Watch</span><span>Links to the other sites open in a new tab.</span></li>
 <li><span class="t chg">CHANGED</span><span class="s">ExploitWatch · AI · Swiss · Portal</span><span>Shorter and clearer page titles for search engines.</span></li>
@@ -480,6 +501,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Hacktivist groups seen in the news in the last 90 days.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · AI</span><span>Direct links: a shared link opens the exact story or flaw.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>More specialist sources on AI security, and more tools to test models and agents.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>New sources: TechRadar Pro and BFM Tech.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Swiss general press in French, German and Italian, and the international press.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>All 26 cantons and many more Swiss towns are recognised in three languages.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Toolbox: decoys (OpenCanary, Canarytokens, T-Pot, Cowrie), Shadowserver, and 27 tools to look up and verify.</span></li>
@@ -521,6 +543,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Documented incidents from the AI Incident Database and MITRE ATLAS.</span></li>
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Arrows on the map for attacks that the press attributes to a state or to a state-linked group.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · AI</span><span>Top 15 of the year: the flaws to treat first, with a searchable full list.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Live map: real country shapes, and a list of the largest flows.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>More vendors to follow: first 29, then Intel, AMD, NVIDIA, Broadcom, Debian, Ubuntu, SUSE, Android, Samsung, Python, PostgreSQL and Redis.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>My stack also covers Microsoft 365, Teams, Entra ID, Azure, Intune, Edge, VMware Horizon and Citrix, with a “Clear all” button.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Switzerland, Europe and World views for ransomware, web attacks, exposure and brand impersonation.</span></li>
@@ -545,6 +568,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span class="s">AI Threat Watch</span><span>Exploitation risk (EPSS) next to the flaws of AI tools.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · AI · Swiss</span><span>Weekly briefs are archived, one page per week.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch · AI · Swiss</span><span>Privacy page, terms of use, and a contact for security researchers.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch · AI</span><span>Weekly briefs are also kept as plain text, easy to read and to copy.</span></li>
+<li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Toolbox: 13 more tools, among them ScubaGoggles, CSET, Malcolm, Falco, Prowler, Trivy, Gitleaks and Nuclei.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Servers by maker: Dell, HPE, IBM, Lenovo, Supermicro, NetApp, Nutanix and Cisco UCS, and a list for Windows.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Toolbox: Microsoft security tools, Microsoft 365 and Entra audits, incident response, purple team, red team and open-source research.</span></li>
 <li><span class="t new">NEW</span><span class="s">ExploitWatch</span><span>Exploited Microsoft flaws show Microsoft’s own title and a link to the update.</span></li>
